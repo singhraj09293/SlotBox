@@ -1,0 +1,2 @@
+enum UserRole { trader, provider }
+
