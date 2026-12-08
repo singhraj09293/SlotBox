@@ -11,5 +11,5 @@ abstract class AuthRepository {
   Future<void> login({required String email, required String password});
   Future<void> signOut();
   Stream<String?> watchAuthState();
-  Stream<AppUser?> watchtUser(String uid);
+  Stream<AppUser?> watchUser(String uid);
 }

@@ -39,7 +39,7 @@ class AuthImplRepository implements AuthRepository {
   }
 
   @override
-  Stream<AppUser?> watchtUser(String uid) {
+  Stream<AppUser?> watchUser(String uid) {
     return FirebaseFirestore.instance
         .collection('users')
         .doc(uid)

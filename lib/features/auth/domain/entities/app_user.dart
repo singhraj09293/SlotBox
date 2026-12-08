@@ -1,11 +1,11 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'dart:convert';
+
+import 'package:slot_box/features/auth/domain/entities/user_role.dart';
 
 class AppUser {
   final String uid;
   final String name;
   final String email;
-  final String role;
+  final UserRole role;
   final bool approved;
 
   AppUser({
@@ -20,7 +20,7 @@ class AppUser {
     String? uid,
     String? name,
     String? email,
-    String? role,
+    UserRole? role,
     bool? approved,
   }) {
     return AppUser(
@@ -47,7 +47,7 @@ class AppUser {
       uid: map['uid'] as String,
       name: map['name'] as String,
       email: map['email'] as String,
-      role: map['role'] as String,
+      role: map['role'] as UserRole,
       approved: map['approved'] as bool,
     );
   }
