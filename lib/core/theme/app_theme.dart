@@ -21,6 +21,7 @@ class AppTheme {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
+        minimumSize: Size(double.infinity, 55),
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.onPrimary,
         shape: const StadiumBorder(),
