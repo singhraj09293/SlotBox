@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:slot_box/core/theme/app_colors.dart';
 import 'package:slot_box/core/theme/app_textstyle.dart';
-
+import 'package:slot_box/features/auth/presentation/screen/login_screen.dart';
+import 'package:slot_box/features/auth/presentation/screen/signup_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -74,7 +75,10 @@ class WelcomeScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Container(
-                        padding: EdgeInsets.symmetric(horizontal: 12,vertical: 8),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(20),
                           color: Color(0xffEEEDF3),
@@ -91,14 +95,20 @@ class WelcomeScreen extends StatelessWidget {
                         ),
                       ),
                       Container(
-                        padding: EdgeInsets.symmetric(horizontal: 12,vertical: 8),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(20),
                           color: Color(0xffEEEDF3),
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.currency_rupee, color: AppColors.success),
+                            Icon(
+                              Icons.currency_rupee,
+                              color: AppColors.success,
+                            ),
                             SizedBox(height: 5),
                             Text('Transparent ₹/m³ Rates'),
                           ],
@@ -109,17 +119,30 @@ class WelcomeScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 20),
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => SignupScreen()),
+                    );
+                  },
                   child: Text('Sign Up', style: AppText.titleMd),
                 ),
-                SizedBox(height: 10,),
+                SizedBox(height: 10),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
-                    side: BorderSide(color: AppColors.primary,width: 1)
+                    side: BorderSide(color: AppColors.primary, width: 1),
                   ),
-                  onPressed: () {},
-                  child: Text('Login', style: AppText.titleMd.copyWith(color: AppColors.primary)),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => LoginScreen()),
+                    );
+                  },
+                  child: Text(
+                    'Login',
+                    style: AppText.titleMd.copyWith(color: AppColors.primary),
+                  ),
                 ),
               ],
             ),
