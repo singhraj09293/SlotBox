@@ -16,6 +16,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   final email = TextEditingController();
   final password = TextEditingController();
   final fName = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
 
   @override
   void dispose() {
@@ -42,130 +43,151 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       ),
       body: Padding(
         padding: const EdgeInsets.all(15.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Select your role', style: AppText.titleMd),
-            SizedBox(height: 10),
-            GestureDetector(
-              onTap: () => setState(() {
-                selectedRole = UserRole.provider;
-              }),
-              child: Container(
-                padding: EdgeInsetsDirectional.symmetric(
-                  vertical: 20,
-                  horizontal: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: selectedRole == UserRole.provider
-                        ? AppColors.primary
-                        : AppColors.onSecondary,
-                    width: selectedRole == UserRole.provider ? 1.5 : 1,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Select your role', style: AppText.titleMd),
+              SizedBox(height: 10),
+              GestureDetector(
+                onTap: () => setState(() {
+                  selectedRole = UserRole.provider;
+                }),
+                child: Container(
+                  padding: EdgeInsetsDirectional.symmetric(
+                    vertical: 20,
+                    horizontal: 10,
                   ),
-                ),
-                child: Row(
-                  children: [
-                    Icon(Icons.storefront, color: AppColors.primary),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "I'm a Trader",
-                            style: AppText.bodyMd.copyWith(
-                              color: AppColors.primary,
-                            ),
-                          ),
-                          SizedBox(height: 5),
-                          Text(
-                            'Small exporter looking to book empty space in cargo containers.',
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 2,
-                            style: AppText.bodyMd,
-                          ),
-                        ],
-                      ),
-                    ),
-                    Icon(
-                      selectedRole == UserRole.provider
-                          ? Icons.radio_button_checked
-                          : Icons.radio_button_unchecked,
-                      size: 28,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
                       color: selectedRole == UserRole.provider
                           ? AppColors.primary
-                          : AppColors.outline,
+                          : AppColors.onSecondary,
+                      width: selectedRole == UserRole.provider ? 1.5 : 1,
                     ),
-                  ],
-                ),
-              ),
-            ),
-            SizedBox(height: 20),
-            GestureDetector(
-              onTap: () => setState(() {
-                selectedRole = UserRole.trader;
-              }),
-              child: Container(
-                padding: EdgeInsetsDirectional.symmetric(
-                  vertical: 20,
-                  horizontal: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: selectedRole == UserRole.trader
-                        ? AppColors.primary
-                        : AppColors.onSecondary,
-                    width: selectedRole == UserRole.trader ? 1.5 : 1,
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.storefront, color: AppColors.primary),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "I'm a Trader",
+                              style: AppText.bodyMd.copyWith(
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            Text(
+                              'Small exporter looking to book empty space in cargo containers.',
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 2,
+                              style: AppText.bodyMd,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        selectedRole == UserRole.provider
+                            ? Icons.radio_button_checked
+                            : Icons.radio_button_unchecked,
+                        size: 28,
+                        color: selectedRole == UserRole.provider
+                            ? AppColors.primary
+                            : AppColors.outline,
+                      ),
+                    ],
                   ),
                 ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.local_shipping_outlined,
-                      color: AppColors.primary,
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "I'm a Logistics Provider",
-                            style: AppText.bodyMd.copyWith(
-                              color: AppColors.primary,
-                            ),
-                          ),
-                          SizedBox(height: 5),
-                          Text(
-                            'Freight forwarder or transporter listing spare container capacity.',
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 2,
-                            style: AppText.bodyMd,
-                          ),
-                        ],
-                      ),
-                    ),
-                    Icon(
-                      selectedRole == UserRole.trader
-                          ? Icons.radio_button_checked
-                          : Icons.radio_button_unchecked,
-                      size: 28,
+              ),
+              SizedBox(height: 20),
+              GestureDetector(
+                onTap: () => setState(() {
+                  selectedRole = UserRole.trader;
+                }),
+                child: Container(
+                  padding: EdgeInsetsDirectional.symmetric(
+                    vertical: 20,
+                    horizontal: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
                       color: selectedRole == UserRole.trader
                           ? AppColors.primary
-                          : AppColors.outline,
+                          : AppColors.onSecondary,
+                      width: selectedRole == UserRole.trader ? 1.5 : 1,
                     ),
-                  ],
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.local_shipping_outlined,
+                        color: AppColors.primary,
+                      ),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "I'm a Logistics Provider",
+                              style: AppText.bodyMd.copyWith(
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            Text(
+                              'Freight forwarder or transporter listing spare container capacity.',
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 2,
+                              style: AppText.bodyMd,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        selectedRole == UserRole.trader
+                            ? Icons.radio_button_checked
+                            : Icons.radio_button_unchecked,
+                        size: 28,
+                        color: selectedRole == UserRole.trader
+                            ? AppColors.primary
+                            : AppColors.outline,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            SizedBox(height: 20,),
-            Text('')
-          ],
+              SizedBox(height: 20),
+              Text('Full Name', style: AppText.titleMd),
+              SizedBox(height: 5),
+              TextFormField( 
+                controller: fName,
+                decoration: InputDecoration(
+                  fillColor: Colors.white,
+                  filled: true,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(
+                      color: AppColors.outline,
+                      width: 1.3,
+                    ),
+                  ),
+                  hintText: 'Full Name',
+                ),
+                textInputAction: TextInputAction.next,
+              ),
+              
+            ],
+          ),
         ),
       ),
     );
