@@ -5,6 +5,7 @@ import 'package:slot_box/features/auth/domain/entities/user_role.dart';
 import 'package:slot_box/features/auth/domain/repository/auth_repository.dart';
 
 class AuthImplRepository implements AuthRepository {
+  final _firestore = FirebaseFirestore.instance;
   @override
   Future<void> login({required String email, required String password}) async {
     await FirebaseAuth.instance.signInWithEmailAndPassword(
@@ -14,16 +15,23 @@ class AuthImplRepository implements AuthRepository {
   }
 
   @override
-  Future<void> signInWithEmail({
+  Future<void> signUpWithEmail({
     required String email,
     required String password,
     required UserRole role,
     required String name,
   }) async {
-    await FirebaseAuth.instance.createUserWithEmailAndPassword(
-      email: email,
-      password: password,
-    );
+    final credential = await FirebaseAuth.instance
+        .createUserWithEmailAndPassword(email: email, password: password);
+    final uid = credential.user!.uid;
+    await _firestore.collection('users').doc(uid).set({
+      'name': name,
+      'email': email,
+      'role': role.name,
+      'approved': role == UserRole.trader,
+      'uid':uid,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
   }
 
   @override

@@ -45,7 +45,7 @@ class AppUser {
   factory AppUser.fromMap(Map<String, dynamic> map, String uid) {
     return AppUser(
       uid: map['uid'] as String,
-      name: map['name'] as String,
+      name: map['name']?? '',
       email: map['email'] as String,
       role: map['role'] as UserRole,
       approved: map['approved'] as bool,

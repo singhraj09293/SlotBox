@@ -2,7 +2,7 @@ import 'package:slot_box/features/auth/domain/entities/app_user.dart';
 import 'package:slot_box/features/auth/domain/entities/user_role.dart';
 
 abstract class AuthRepository {
-  Future<void> signInWithEmail({
+  Future<void> signUpWithEmail({
     required String email,
     required String password,
     required UserRole role,
