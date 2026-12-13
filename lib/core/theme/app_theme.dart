@@ -26,7 +26,7 @@ class AppTheme {
         foregroundColor: AppColors.onPrimary,
         shape: const StadiumBorder(),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-        textStyle: AppText.labelLg,
+        textStyle: AppText.labelLg.copyWith(fontSize: 20),
         elevation: 0,
       ),
     ),

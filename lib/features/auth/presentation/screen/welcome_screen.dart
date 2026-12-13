@@ -45,7 +45,7 @@ class WelcomeScreen extends StatelessWidget {
       ),
       body: Center(
         child: Padding(
-          padding: const EdgeInsets.all(12.0),
+          padding: const EdgeInsets.symmetric(vertical: 15.0,horizontal: 10),
           child: SingleChildScrollView(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -70,7 +70,7 @@ class WelcomeScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 10),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -84,13 +84,15 @@ class WelcomeScreen extends StatelessWidget {
                           color: Color(0xffEEEDF3),
                         ),
                         child: Row(
+                          mainAxisAlignment:MainAxisAlignment.spaceEvenly ,
                           children: [
                             Icon(
                               Icons.verified_user_outlined,
                               color: AppColors.success,
+                              size: 20,
                             ),
                             SizedBox(height: 5),
-                            Text('Verified Provider'),
+                            Text('Verified Provider',style: AppText.bodyMd,),
                           ],
                         ),
                       ),
@@ -108,16 +110,17 @@ class WelcomeScreen extends StatelessWidget {
                             Icon(
                               Icons.currency_rupee,
                               color: AppColors.success,
+                              size: 20,
                             ),
                             SizedBox(height: 5),
-                            Text('Transparent ₹/m³ Rates'),
+                            Text('Transparent ₹/m³ Rates',style: AppText.bodyMd,),
                           ],
                         ),
                       ),
                     ],
                   ),
                 ),
-                SizedBox(height: 20),
+                SizedBox(height: 40),
                 ElevatedButton(
                   onPressed: () {
                     Navigator.push(
