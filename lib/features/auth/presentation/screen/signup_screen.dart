@@ -318,6 +318,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         style: AppText.labelLg.copyWith(
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
+                          decoration: TextDecoration.underline,
                           color: AppColors.primary,
                         ),
                       ),
