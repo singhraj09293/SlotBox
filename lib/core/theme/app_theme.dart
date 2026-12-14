@@ -21,12 +21,12 @@ class AppTheme {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        minimumSize: Size(double.infinity, 55),
+        minimumSize: Size(double.infinity, 53),
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.onPrimary,
         shape: const StadiumBorder(),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-        textStyle: AppText.labelLg.copyWith(fontSize: 20),
+        textStyle: AppText.labelLg.copyWith(fontSize: 18),
         elevation: 0,
       ),
     ),

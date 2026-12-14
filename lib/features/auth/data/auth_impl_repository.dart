@@ -29,7 +29,7 @@ class AuthImplRepository implements AuthRepository {
       'email': email,
       'role': role.name,
       'approved': role == UserRole.trader,
-      'uid':uid,
+      'uid': uid,
       'createdAt': FieldValue.serverTimestamp(),
     });
   }
@@ -54,5 +54,10 @@ class AuthImplRepository implements AuthRepository {
           if (!docs.exists) return null;
           return AppUser.fromMap(docs.data()!, docs.id);
         });
+  }
+
+  @override
+  Future<void> forgetpass(String email) async {
+    await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
   }
 }

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:slot_box/core/theme/app_colors.dart';
 import 'package:slot_box/core/theme/app_textstyle.dart';
 import 'package:slot_box/features/auth/presentation/provider/auth_provider.dart';
+import 'package:slot_box/features/auth/presentation/screen/forget_password.dart';
 import 'package:slot_box/features/auth/presentation/screen/signup_screen.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -154,10 +155,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text('Password', style: AppText.titleMd),
-                                Text(
-                                  'Forget password?',
-                                  style: AppText.bodyMd.copyWith(
-                                    color: AppColors.secondary,
+                                GestureDetector(
+                                  onTap: () => Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => ForgetPassword(
+                                        email: email.text.trim(),
+                                      ),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    'Forget password?',
+                                    style: AppText.bodyMd.copyWith(
+                                      color: AppColors.secondary,
+                                    ),
                                   ),
                                 ),
                               ],

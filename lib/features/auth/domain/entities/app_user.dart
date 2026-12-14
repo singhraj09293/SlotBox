@@ -1,4 +1,3 @@
-
 import 'package:slot_box/features/auth/domain/entities/user_role.dart';
 
 class AppUser {
@@ -45,9 +44,9 @@ class AppUser {
   factory AppUser.fromMap(Map<String, dynamic> map, String uid) {
     return AppUser(
       uid: map['uid'] as String,
-      name: map['name']?? '',
+      name: map['name'] ?? '',
       email: map['email'] as String,
-      role: map['role'] as UserRole,
+      role: UserRole.values.byName(map['role']),
       approved: map['approved'] as bool,
     );
   }
