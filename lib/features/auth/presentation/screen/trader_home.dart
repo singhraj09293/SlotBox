@@ -20,7 +20,7 @@ class _TraderHomeState extends ConsumerState<TraderHome> {
             if (!context.mounted) return;
             Navigator.of(context).popUntil((route) => route.isFirst);
           },
-          child: Text('LogOut'),
+          child: Text('LogOut in'),
         ),
       ),
     );

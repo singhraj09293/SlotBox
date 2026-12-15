@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:slot_box/core/theme/app_colors.dart';
+import 'package:slot_box/core/utilities/error_message.dart';
 import 'package:slot_box/features/auth/domain/entities/user_role.dart';
 import 'package:slot_box/features/auth/presentation/provider/auth_provider.dart';
 import 'package:slot_box/features/auth/presentation/screen/trader_home.dart';
 import 'package:slot_box/features/auth/presentation/screen/waiting_screen.dart';
 import 'package:slot_box/features/auth/presentation/screen/welcome_screen.dart';
+import 'package:slot_box/features/listener/presentation/screens/provider_home.dart';
 
 class AuthGate extends ConsumerWidget {
   const AuthGate({super.key});
@@ -31,12 +33,13 @@ class AuthGate extends ConsumerWidget {
             if (v.approved == false && v.role == UserRole.provider) {
               return WaitingScreen();
             }
+            if (v.approved == true && v.role == UserRole.provider) {
+              return ProviderHome();
+            }
             return TraderHome();
           },
           error: (e, st) {
-            return Scaffold(
-              body: Center(child: Text('Something Wrong $e')),
-            );
+            return Scaffold(body: Center(child: Text(firendlyError(e))));
           },
           loading: () {
             return Scaffold(
@@ -48,7 +51,7 @@ class AuthGate extends ConsumerWidget {
         );
       },
       error: (e, st) {
-        return Scaffold(body: Center(child: Text('Something Wrong $e at $st')));
+        return Scaffold(body: Center(child: Text(firendlyError(e))));
       },
       loading: () {
         return Scaffold(

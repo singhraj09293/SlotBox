@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:slot_box/core/theme/app_colors.dart';
 import 'package:slot_box/core/theme/app_textstyle.dart';
+import 'package:slot_box/core/utilities/error_message.dart';
 import 'package:slot_box/features/auth/domain/entities/user_role.dart';
 import 'package:slot_box/features/auth/presentation/provider/auth_provider.dart';
 import 'package:slot_box/features/auth/presentation/screen/login_screen.dart';
@@ -40,7 +41,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     } catch (e) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Oops Something Wrong $e')));
+      ).showSnackBar(SnackBar(
+        backgroundColor: AppColors.primary,
+        content: Text(firendlyError(e))));
     } finally {
       setState(() {
         isLoading = false;

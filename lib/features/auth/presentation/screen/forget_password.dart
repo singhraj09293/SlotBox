@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:slot_box/core/theme/app_colors.dart';
 import 'package:slot_box/core/theme/app_textstyle.dart';
+import 'package:slot_box/core/utilities/error_message.dart';
 import 'package:slot_box/features/auth/presentation/provider/auth_provider.dart';
 
 class ForgetPassword extends ConsumerStatefulWidget {
@@ -18,7 +19,7 @@ class _ForgetPasswordState extends ConsumerState<ForgetPassword> {
   bool isLoading = false;
   bool isSubmit = false;
   void sendMail() async {
-    print('reset to: [${emailController.text.trim()}]');
+    
     if (!_formKey.currentState!.validate()) return;
     setState(() {
       isLoading = true;
@@ -33,7 +34,7 @@ class _ForgetPasswordState extends ConsumerState<ForgetPassword> {
     } catch (e) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Error $e')));
+      ).showSnackBar(SnackBar(content: Text(firendlyError(e))));
     } finally {
       setState(() {
         isLoading = false;

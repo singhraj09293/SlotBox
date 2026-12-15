@@ -35,9 +35,27 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
           ],
         ),
         actions: [
-          Container(
-            decoration: BoxDecoration(),
-          )
+          Padding(
+            padding: const EdgeInsets.only(right: 10.0),
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 10,vertical: 5),
+              decoration: BoxDecoration(
+                color: Color(0xffFEF3C7),
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.watch_later_outlined, color: AppColors.warning,size: 18,),
+                  SizedBox(width: 5,),
+                  Text(
+                    'Pending',
+                    style: AppText.labelLg
+                    .copyWith(color: AppColors.warning),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
       body: Center(
