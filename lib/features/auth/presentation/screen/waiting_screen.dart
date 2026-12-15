@@ -34,6 +34,11 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
             ),
           ],
         ),
+        actions: [
+          Container(
+            decoration: BoxDecoration(),
+          )
+        ],
       ),
       body: Center(
         child: Padding(

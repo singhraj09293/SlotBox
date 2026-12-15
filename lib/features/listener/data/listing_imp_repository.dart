@@ -4,9 +4,10 @@ import 'package:slot_box/features/listener/domain/repository/listing_repository.
 
 class ListingImpRepository extends ListingRepository {
   final _firestore = FirebaseFirestore.instance;
+  final _collection = 'listing';
   @override
   Future<ContainerListing> createListing(ContainerListing list) async {
-    final docRef = _firestore.collection('listing').doc();
+    final docRef = _firestore.collection(_collection).doc();
     final newListing = list.copyWith(id: docRef.id);
     await docRef.set(newListing.toMap());
     return newListing;
@@ -15,7 +16,7 @@ class ListingImpRepository extends ListingRepository {
   @override
   Stream<List<ContainerListing>> watchAllListing() {
     return _firestore
-        .collection('listing')
+        .collection(_collection)
         .orderBy('createdAt', descending: true)
         .snapshots()
         .map((querySnapshot) {
@@ -26,13 +27,26 @@ class ListingImpRepository extends ListingRepository {
   }
 
   @override
-  Stream<ContainerListing> watchListing(String id) {
-    return _firestore.collection('lising').doc(id).snapshots().map((query) {
+  Stream<ContainerListing?> watchListing(String id) {
+    return _firestore.collection(_collection).doc(id).snapshots().map((query) {
       final data = query.data();
       if (data == null) {
-        throw Exception('Listing not found');
+        return null;
       }
       return ContainerListing.fromMap(data, query.id);
     });
+  }
+
+  @override
+  Stream<List<ContainerListing>> watchProviderListings(String providerId) {
+    return _firestore
+        .collection(_collection)
+        .where('providerId', isEqualTo: providerId)
+        .snapshots()
+        .map((querySnapshot) {
+          return querySnapshot.docs.map((doc) {
+            return ContainerListing.fromMap(doc.data(), doc.id);
+          }).toList();
+        });
   }
 }
