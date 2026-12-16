@@ -11,7 +11,7 @@ class AppText {
   static final TextStyle titleMd = GoogleFonts.redHatText(
       fontSize: 16, fontWeight: FontWeight.w600, height: 22 / 16, letterSpacing: 0.1);
   static final TextStyle bodyMd = GoogleFonts.instrumentSans(
-      fontSize: 14, fontWeight: FontWeight.w400, height: 20 / 14, letterSpacing: 0.2);
+      fontSize: 16, fontWeight: FontWeight.w400, height: 20 / 14, letterSpacing: 0.2);
   static final TextStyle bodySm = GoogleFonts.instrumentSans(
       fontSize: 12, fontWeight: FontWeight.w400, height: 16 / 12, letterSpacing: 0.25);
   static final TextStyle labelLg = GoogleFonts.instrumentSans(
