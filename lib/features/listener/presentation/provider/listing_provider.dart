@@ -22,4 +22,3 @@ final listingProvider = StreamProvider.autoDispose
       final repo = ref.watch(listingRepoProvider);
       return repo.watchListing(id);
     });
-    
