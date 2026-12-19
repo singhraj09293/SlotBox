@@ -7,6 +7,7 @@ import 'package:slot_box/features/auth/presentation/provider/auth_provider.dart'
 import 'package:slot_box/features/auth/presentation/screen/trader_home.dart';
 import 'package:slot_box/features/auth/presentation/screen/waiting_screen.dart';
 import 'package:slot_box/features/auth/presentation/screen/welcome_screen.dart';
+import 'package:slot_box/features/listener/presentation/screens/main_screen.dart';
 import 'package:slot_box/features/listener/presentation/screens/provider_home.dart';
 
 class AuthGate extends ConsumerWidget {
@@ -34,7 +35,7 @@ class AuthGate extends ConsumerWidget {
               return WaitingScreen();
             }
             if (v.approved == true && v.role == UserRole.provider) {
-              return ProviderHome();
+              return MainScreen();
             }
             return TraderHome();
           },

@@ -85,7 +85,7 @@ class _ProviderHomeState extends ConsumerState<ProviderHome> {
                 return Padding(
                   padding: const EdgeInsets.symmetric(
                     vertical: 5.0,
-                    horizontal: 20,
+                    horizontal: 10,
                   ),
                   child: GestureDetector(
                     onLongPress: () => deleteList(listing.id),
@@ -107,7 +107,7 @@ class _ProviderHomeState extends ConsumerState<ProviderHome> {
                               Text(listing.fromCity, style: AppText.titleLg),
                               Icon(Icons.arrow_forward),
                               Text(listing.toPlace, style: AppText.titleLg),
-                              SizedBox(width: 10),
+                              SizedBox(width: 15),
                               Container(
                                 padding: EdgeInsets.symmetric(
                                   vertical: 5,
