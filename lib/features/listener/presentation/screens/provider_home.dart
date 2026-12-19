@@ -15,6 +15,34 @@ class ProviderHome extends ConsumerStatefulWidget {
 }
 
 class _ProviderHomeState extends ConsumerState<ProviderHome> {
+  bool isLoading = false;
+  Future<void> deleteList(String id) async {
+    setState(() {
+      isLoading = true;
+    });
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Text('Delete the Listing?'),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            child: Text('No'),
+          ),
+          TextButton(
+            onPressed: () async {
+              ref.read(listingRepoProvider).deleteList(id);
+              Navigator.pop(context);
+            },
+            child: Text('Delete'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final listingProvider = ref.watch(providerListingProvider);
@@ -55,60 +83,92 @@ class _ProviderHomeState extends ConsumerState<ProviderHome> {
               itemBuilder: (context, index) {
                 final listing = list[index];
                 return Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-                    decoration: BoxDecoration(
-                      color: AppColors.onPrimary,
-                      borderRadius: BorderRadius.circular(15),
-                      border: Border.all(color: AppColors.outline, width: 1),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Text(listing.fromCity, style: AppText.titleLg),
-                            Icon(Icons.arrow_forward),
-                            Text(listing.toPlace, style: AppText.titleLg),
-                            SizedBox(width: 8),
-                            Container(
-                              padding: EdgeInsets.all(5),
-                              decoration: BoxDecoration(
-                                color: AppColors.secondaryContainer,
-                                borderRadius: BorderRadius.circular(20),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 5.0,
+                    horizontal: 20,
+                  ),
+                  child: GestureDetector(
+                    onLongPress: () => deleteList(listing.id),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 10,
+                        horizontal: 17,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.onPrimary,
+                        borderRadius: BorderRadius.circular(15),
+                        border: Border.all(color: AppColors.outline, width: 1),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Text(listing.fromCity, style: AppText.titleLg),
+                              Icon(Icons.arrow_forward),
+                              Text(listing.toPlace, style: AppText.titleLg),
+                              SizedBox(width: 10),
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                  vertical: 5,
+                                  horizontal: 10,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.secondaryContainer,
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text(
+                                  '${listing.remainingSpace}m³ left',
+                                  style: AppText.titleMd.copyWith(fontSize: 15),
+                                ),
                               ),
-                              child: Text('${listing.remainingSpace}m³ left'),
+                            ],
+                          ),
+                          SizedBox(height: 5),
+                          Text(
+                            "Departs ${DateFormat('dd/MM/yyyy').format(listing.departureDate)} • ${listing.size.label} Container",
+                          ),
+                          SizedBox(height: 10),
+                          LinearProgressIndicator(
+                            value:
+                                (listing.totalSpace - listing.remainingSpace) /
+                                listing.totalSpace,
+                            minHeight: 8,
+                            borderRadius: BorderRadius.circular(99),
+                            color: AppColors.secondary,
+                            backgroundColor: AppColors.outline.withValues(
+                              alpha: 0.3,
                             ),
-                          ],
-                        ),
-                        Text(
-                          "Departs ${DateFormat('dd/MM/yyyy').format(listing.departureDate)} • ${listing.size}ft Container",
-                        ),
-                        LinearProgressIndicator(
-                          value:
-                              (listing.totalSpace - listing.remainingSpace) /
-                              listing.totalSpace,
-                          minHeight: 8,
-                          borderRadius: BorderRadius.circular(99),
-                          color: AppColors.secondary,
-                          backgroundColor: AppColors.secondaryContainer,
-                        ),
-
-                        Row(
-                          children: [
-                            Text('Total: ${listing.totalSpace} m³'),
-                            Text(
-                              'Booked: ${listing.totalSpace - listing.remainingSpace}m³',
-                            ),
-                          ],
-                        ),
-                      ],
+                          ),
+                          SizedBox(height: 5),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text('Total: ${listing.totalSpace} m³'),
+                              Text(
+                                'Booked: ${listing.totalSpace - listing.remainingSpace}m³',
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 7),
+                          Divider(),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text('Rate per m³'),
+                              Text(
+                                listing.pricePerM3.toString(),
+                                style: AppText.titleLg,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 );
               },
-              separatorBuilder: ((context, index) => SizedBox(height: 12)),
+              separatorBuilder: ((context, index) => SizedBox(height: 2)),
               itemCount: list.length,
             ),
           ),

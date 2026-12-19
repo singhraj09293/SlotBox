@@ -49,4 +49,8 @@ class ListingImpRepository extends ListingRepository {
           }).toList();
         });
   }
+
+  Future<void> deleteList(String listingId) async {
+     await _firestore.collection(_collection).doc(listingId).delete();
+  }
 }

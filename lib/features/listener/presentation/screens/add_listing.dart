@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -60,7 +59,7 @@ class _AddListingState extends ConsumerState<AddListing> {
               providerId: user.uid,
               providerName: user.name,
               fromCity: fromCity.text.trim(),
-              toPlace: departureController.text.trim(),
+              toPlace: toCity.text.trim(),
               departureDate: departureDate!,
               size: selectedSize,
               type: selectedType,
@@ -71,6 +70,7 @@ class _AddListingState extends ConsumerState<AddListing> {
             ),
           );
       if (!mounted) return;
+      Navigator.pop(context);
     } catch (e) {
       ScaffoldMessenger.of(
         context,
@@ -88,6 +88,7 @@ class _AddListingState extends ConsumerState<AddListing> {
     toCity.dispose();
     price.dispose();
     avbSapce.dispose();
+
     super.dispose();
   }
 
@@ -157,7 +158,7 @@ class _AddListingState extends ConsumerState<AddListing> {
                             Text('To Port/city', style: AppText.titleMd),
                             SizedBox(height: 7),
                             TextFormField(
-                              controller: fromCity,
+                              controller: toCity,
                               decoration: InputDecoration(
                                 hintText: 'Mumbai',
                                 border: OutlineInputBorder(
