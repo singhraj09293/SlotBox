@@ -14,6 +14,7 @@ class ContainerListing {
   final double remainingSpace;
   final double pricePerM3;
   final DateTime? createdAt;
+  final int transitDays;
 
   const ContainerListing({
     required this.id,
@@ -28,6 +29,7 @@ class ContainerListing {
     required this.remainingSpace,
     required this.pricePerM3,
     required this.createdAt,
+    required this.transitDays,
   });
   factory ContainerListing.fromMap(Map<String, dynamic> map, String id) {
     return ContainerListing(
@@ -43,6 +45,7 @@ class ContainerListing {
       remainingSpace: (map['remainingSpace'] as num).toDouble(),
       pricePerM3: (map['pricePerM3'] as num).toDouble(),
       createdAt: (map['createdAt'] as Timestamp?)?.toDate(),
+      transitDays: (map['transitDays'] as num?)?.toInt() ?? 24,
     );
   }
 
@@ -59,6 +62,7 @@ class ContainerListing {
       'remainingSpace': remainingSpace,
       'pricePerM3': pricePerM3,
       'createdAt': FieldValue.serverTimestamp(),
+      'transitDays':transitDays,
     };
   }
 
@@ -75,6 +79,7 @@ class ContainerListing {
     double? remainingSpace,
     double? pricePerM3,
     DateTime? createdAt,
+    int? transitDays,
   }) {
     return ContainerListing(
       id: id ?? this.id,
@@ -89,6 +94,7 @@ class ContainerListing {
       remainingSpace: remainingSpace ?? this.remainingSpace,
       pricePerM3: pricePerM3 ?? this.pricePerM3,
       createdAt: createdAt ?? this.createdAt,
+      transitDays: transitDays ?? this.transitDays
     );
   }
 }

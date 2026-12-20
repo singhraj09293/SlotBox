@@ -4,11 +4,11 @@ import 'package:slot_box/core/theme/app_colors.dart';
 import 'package:slot_box/core/utilities/error_message.dart';
 import 'package:slot_box/features/auth/domain/entities/user_role.dart';
 import 'package:slot_box/features/auth/presentation/provider/auth_provider.dart';
-import 'package:slot_box/features/auth/presentation/screen/trader_home.dart';
+import 'package:slot_box/features/tader/presentation/screen/trader_home.dart';
 import 'package:slot_box/features/auth/presentation/screen/waiting_screen.dart';
 import 'package:slot_box/features/auth/presentation/screen/welcome_screen.dart';
-import 'package:slot_box/features/listener/presentation/screens/main_screen.dart';
-import 'package:slot_box/features/listener/presentation/screens/provider_home.dart';
+import 'package:slot_box/features/provider/presentation/screens/main_screen.dart';
+import 'package:slot_box/features/provider/presentation/screens/provider_home.dart';
 
 class AuthGate extends ConsumerWidget {
   const AuthGate({super.key});

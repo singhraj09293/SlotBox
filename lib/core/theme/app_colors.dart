@@ -13,6 +13,7 @@ class AppColors {
   static const Color surfaceLow = Color(0xFFF4F3F8);
   static const Color onSurface = Color(0xFF1A1C1F);
   static const Color outline = Color(0xFF737781);
+  static const Color grey = Color(0xffF4F3F8);
 
   static const Color error = Color(0xFFBA1A1A);
   static const Color onError = Color(0xFFFFFFFF);

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:slot_box/core/theme/app_colors.dart';
 import 'package:slot_box/features/listener/presentation/screens/my_booking.dart';
-import 'package:slot_box/features/listener/presentation/screens/profile.dart';
-import 'package:slot_box/features/listener/presentation/screens/provider_home.dart';
+import 'package:slot_box/features/provider/presentation/screens/profile.dart';
+import 'package:slot_box/features/provider/presentation/screens/provider_home.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -20,7 +20,7 @@ class _MainScreenState extends State<MainScreen> {
       body: screens[currentIndex],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: currentIndex,
-        selectedItemColor: AppColors.onSecondaryContainer,
+        selectedItemColor: AppColors.secondary,
         unselectedItemColor: AppColors.outline,
         onTap: (value) {
           setState(() {

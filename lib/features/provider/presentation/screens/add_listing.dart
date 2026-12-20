@@ -27,6 +27,7 @@ class _AddListingState extends ConsumerState<AddListing> {
   DateTime? departureDate;
   ContainerSize selectedSize = ContainerSize.ft20;
   ContainerTypes selectedType = ContainerTypes.general;
+  
 
   Future<DateTime?> pickDateTime(BuildContext context) async {
     final DateTime? date = await showDatePicker(

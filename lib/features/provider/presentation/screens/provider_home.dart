@@ -5,7 +5,7 @@ import 'package:slot_box/core/theme/app_colors.dart';
 import 'package:slot_box/core/theme/app_textstyle.dart';
 import 'package:slot_box/core/utilities/error_message.dart';
 import 'package:slot_box/features/listener/presentation/provider/listing_provider.dart';
-import 'package:slot_box/features/listener/presentation/screens/add_listing.dart';
+import 'package:slot_box/features/provider/presentation/screens/add_listing.dart';
 
 class ProviderHome extends ConsumerStatefulWidget {
   const ProviderHome({super.key});
@@ -107,7 +107,7 @@ class _ProviderHomeState extends ConsumerState<ProviderHome> {
                               Text(listing.fromCity, style: AppText.titleLg),
                               Icon(Icons.arrow_forward),
                               Text(listing.toPlace, style: AppText.titleLg),
-                              SizedBox(width: 15),
+                              Spacer(),
                               Container(
                                 padding: EdgeInsets.symmetric(
                                   vertical: 5,
@@ -126,7 +126,7 @@ class _ProviderHomeState extends ConsumerState<ProviderHome> {
                           ),
                           SizedBox(height: 5),
                           Text(
-                            "Departs ${DateFormat('dd/MM/yyyy').format(listing.departureDate)} • ${listing.size.label} Container",
+                            "Departs ${DateFormat('dd MMM yyyy').format(listing.departureDate)} • ${listing.size.label} Container",
                           ),
                           SizedBox(height: 10),
                           LinearProgressIndicator(

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:slot_box/core/theme/app_theme.dart';
 import 'package:slot_box/features/auth/presentation/screen/auth_gate.dart';
+import 'package:slot_box/features/tader/presentation/screen/trader_home.dart';
+import 'package:slot_box/features/tader/presentation/screen/trader_shell.dart';
 import 'package:slot_box/firebase_options.dart';
 
 void main() async {
@@ -20,7 +22,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.theme,
-      home: AuthGate(),
+      home: TraderShell(),
     );
   }
 }
