@@ -68,7 +68,7 @@ class DetailContainer extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text('Est. Transit'),
-                              Text()
+                              Text('')
                             ],
                           )
                         ],

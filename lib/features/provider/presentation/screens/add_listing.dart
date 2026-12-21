@@ -23,11 +23,13 @@ class _AddListingState extends ConsumerState<AddListing> {
   final price = TextEditingController();
   final avbSapce = TextEditingController();
   final departureController = TextEditingController();
+  final selctedEstTime = TextEditingController();
   bool isLoading = false;
   DateTime? departureDate;
   ContainerSize selectedSize = ContainerSize.ft20;
   ContainerTypes selectedType = ContainerTypes.general;
-  
+
+  bool isDay = true;
 
   Future<DateTime?> pickDateTime(BuildContext context) async {
     final DateTime? date = await showDatePicker(
@@ -68,6 +70,7 @@ class _AddListingState extends ConsumerState<AddListing> {
               remainingSpace: space,
               pricePerM3: double.parse(price.text.trim()),
               createdAt: DateTime.now(),
+              transitDays: 2,
             ),
           );
       if (!mounted) return;
@@ -115,23 +118,21 @@ class _AddListingState extends ConsumerState<AddListing> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          vertical: 10,
-                          horizontal: 13,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.onPrimary,
-                          borderRadius: BorderRadius.circular(15),
-                          border: Border.all(
-                            color: AppColors.outline.withValues(alpha: 0.3),
-                            width: 1.3,
-                          ),
-                        ),
-                        child: Column(
+                      _containerWork(
+                        Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('From City', style: AppText.titleMd),
+                            Text(
+                              'Route',
+                              style: AppText.titleLg.copyWith(
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            SizedBox(height: 7),
+                            Text(
+                              'From (starting city)',
+                              style: AppText.titleMd,
+                            ),
                             SizedBox(height: 7),
                             TextFormField(
                               controller: fromCity,
@@ -139,9 +140,9 @@ class _AddListingState extends ConsumerState<AddListing> {
                                 hintText: 'Nagpur',
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
-                                  borderSide: BorderSide(),
+                                  borderSide: BorderSide(color: AppColors.grey),
                                 ),
-                                prefixIcon: Icon(Icons.my_location_outlined),
+                                prefixIcon: Icon(Icons.fmd_good_outlined),
                               ),
                               keyboardType: TextInputType.text,
                               textInputAction: TextInputAction.next,
@@ -155,18 +156,24 @@ class _AddListingState extends ConsumerState<AddListing> {
                                 return null;
                               },
                             ),
-                            SizedBox(height: 20),
-                            Text('To Port/city', style: AppText.titleMd),
+                            SizedBox(height: 10),
+                            Text(
+                              'To (destination port or city)',
+                              style: AppText.titleMd,
+                            ),
                             SizedBox(height: 7),
                             TextFormField(
                               controller: toCity,
                               decoration: InputDecoration(
-                                hintText: 'Mumbai',
+                                hintText: 'Mumbai(JNTP)',
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
-                                  borderSide: BorderSide(),
+                                  borderSide: BorderSide(color: AppColors.grey),
                                 ),
-                                prefixIcon: Icon(Icons.anchor),
+                                prefixIcon: Icon(
+                                  Icons.anchor,
+                                  color: AppColors.secondary,
+                                ),
                               ),
                               keyboardType: TextInputType.text,
                               textInputAction: TextInputAction.next,
@@ -184,7 +191,23 @@ class _AddListingState extends ConsumerState<AddListing> {
                                 return null;
                               },
                             ),
-                            SizedBox(height: 20),
+                          ],
+                        ),
+                      ),
+
+                      SizedBox(height: 20),
+                      _containerWork(
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'shedule',
+                              style: AppText.titleLg.copyWith(
+                                color: AppColors.primary,
+                                fontSize: 18,
+                              ),
+                            ),
+                            SizedBox(height: 7),
                             Text('Departure Date', style: AppText.titleMd),
                             SizedBox(height: 7),
                             TextFormField(
@@ -210,7 +233,6 @@ class _AddListingState extends ConsumerState<AddListing> {
                                 ),
                                 hintText: 'Choose departure Date',
                                 suffixIcon: Icon(Icons.calendar_month),
-                                prefixIcon: Icon(Icons.calendar_today_outlined),
                               ),
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
@@ -220,77 +242,200 @@ class _AddListingState extends ConsumerState<AddListing> {
                               },
                               textInputAction: TextInputAction.next,
                             ),
-                            SizedBox(height: 20),
-                            Text('Container size', style: AppText.titleMd),
-                            SizedBox(height: 8),
+                            SizedBox(height: 10),
+                            Text(
+                              'Estimated transit time',
+                              style: AppText.titleMd,
+                            ),
+                            SizedBox(height: 10),
                             Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              spacing: 10,
                               children: [
+                                Expanded(
+                                  child: TextFormField(
+                                    controller: selctedEstTime,
+                                    decoration: InputDecoration(
+                                      errorMaxLines: 2,
+                                      hintText: 'time',
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                        borderSide: BorderSide(),
+                                      ),
+                                    ),
+                                    keyboardType: TextInputType.number,
+                                    textInputAction: TextInputAction.next,
+                                    validator: (value) {
+                                      final space = double.tryParse(
+                                        value ?? '',
+                                      );
+                                      if (space == null) {
+                                        return 'Enter a Estimated time';
+                                      }
+                                      if (space <= 0) {
+                                        return 'Must be more than 0';
+                                      }
+
+                                      return null;
+                                    },
+                                  ),
+                                ),
                                 GestureDetector(
                                   onTap: () => setState(() {
-                                    selectedSize = ContainerSize.ft20;
+                                    isDay = true;
                                   }),
                                   child: Container(
                                     padding: EdgeInsets.symmetric(
-                                      vertical: 17,
+                                      vertical: 15,
                                       horizontal: 30,
                                     ),
                                     decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(15),
-                                      border: Border.all(
-                                        color:
-                                            selectedSize == ContainerSize.ft20
-                                            ? AppColors.primary
-                                            : Color(0xffC3C6D1),
-                                        width:
-                                            selectedSize == ContainerSize.ft20
-                                            ? 2
-                                            : 1,
-                                      ),
-                                      color: selectedSize == ContainerSize.ft20
-                                          ? Color(0xffF4F3F8)
+                                      color: isDay
+                                          ? AppColors.primary
                                           : Colors.white,
+                                      borderRadius: BorderRadius.circular(12),
+                                      border: Border.all(
+                                        color: AppColors.outline,
+                                      ),
                                     ),
                                     child: Text(
-                                      "20ft(33m³)",
-                                      style: AppText.titleLg,
+                                      'Day',
+                                      style: AppText.titleMd.copyWith(
+                                        color: isDay
+                                            ? Colors.white
+                                            : Colors.black,
+                                      ),
                                     ),
                                   ),
                                 ),
                                 GestureDetector(
                                   onTap: () => setState(() {
-                                    selectedSize = ContainerSize.ft40;
+                                    isDay = false;
                                   }),
                                   child: Container(
                                     padding: EdgeInsets.symmetric(
-                                      vertical: 17,
-                                      horizontal: 30,
+                                      vertical: 15,
+                                      horizontal: 25,
                                     ),
                                     decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(20),
+                                      color: isDay
+                                          ? Colors.white
+                                          : AppColors.primary,
+                                      borderRadius: BorderRadius.circular(12),
                                       border: Border.all(
-                                        color:
-                                            selectedSize == ContainerSize.ft40
-                                            ? AppColors.primary
-                                            : Color(0xffC3C6D1),
-                                        width:
-                                            selectedSize == ContainerSize.ft40
-                                            ? 2
-                                            : 1,
+                                        color: AppColors.outline,
                                       ),
-                                      color: selectedSize == ContainerSize.ft40
-                                          ? Color(0xffF4F3F8)
-                                          : Colors.white,
                                     ),
                                     child: Text(
-                                      "40ft(67m³)",
-                                      style: AppText.titleLg,
+                                      'Hours',
+                                      style: AppText.titleMd.copyWith(
+                                        color: isDay
+                                            ? Colors.black
+                                            : Colors.white,
+                                      ),
                                     ),
                                   ),
                                 ),
                               ],
                             ),
-                            SizedBox(height: 20),
+                            SizedBox(height: 10),
+                            Text(
+                              'How long the container takes to reach the destination.',
+                              style: AppText.bodySm.copyWith(fontSize: 13),
+                            ),
+                            SizedBox(height: 10),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: 20),
+                      _containerWork(
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Container',
+                              style: AppText.titleLg.copyWith(
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            SizedBox(height: 10),
+                            Text('Container size', style: AppText.titleMd),
+                            SizedBox(height: 5),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: GestureDetector(
+                                    onTap: () => setState(() {
+                                      selectedSize = ContainerSize.ft20;
+                                    }),
+                                    child: Container(
+                                      padding: EdgeInsets.all(14),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                        border: Border.all(
+                                          color:
+                                              selectedSize == ContainerSize.ft20
+                                              ? AppColors.primary
+                                              : AppColors.outline,
+                                          width:
+                                              selectedSize == ContainerSize.ft20
+                                              ? 2
+                                              : 1,
+                                        ),
+                                        color:
+                                            selectedSize == ContainerSize.ft20
+                                            ? AppColors.surfaceLow
+                                            : Colors.white,
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text("20ft", style: AppText.titleLg),
+                                          SizedBox(height: 5),
+                                          Text("up to 33m³"),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width: 12),
+                                Expanded(
+                                  child: GestureDetector(
+                                    onTap: () => setState(() {
+                                      selectedSize = ContainerSize.ft40;
+                                    }),
+                                    child: Container(
+                                      padding: EdgeInsets.all(14),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                        border: Border.all(
+                                          color:
+                                              selectedSize == ContainerSize.ft40
+                                              ? AppColors.primary
+                                              : AppColors.outline,
+                                          width:
+                                              selectedSize == ContainerSize.ft40
+                                              ? 2
+                                              : 1,
+                                        ),
+                                        color: selectedSize == ContainerSize.ft40
+                                            ? AppColors.surfaceLow
+                                            : Colors.white,
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text("40ft", style: AppText.titleLg),
+                                          Text('up to 67m³'),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 10),
                             Text('Container Type', style: AppText.titleMd),
                             SizedBox(height: 8),
                             DropdownButtonFormField<ContainerTypes>(
@@ -324,6 +469,12 @@ class _AddListingState extends ConsumerState<AddListing> {
                               },
                             ),
                             SizedBox(height: 20),
+                          ],
+                        ),
+                      ),
+                      _containerWork(
+                        Column(
+                          children: [
                             Row(
                               spacing: 10,
                               children: [
@@ -423,15 +574,15 @@ class _AddListingState extends ConsumerState<AddListing> {
                                 ),
                               ],
                             ),
-                            SizedBox(height: 20),
-                            ElevatedButton(
-                              onPressed: () {
-                                addPublish();
-                              },
-                              child: Text('Publish Lisitng'),
-                            ),
                           ],
                         ),
+                      ),
+                      SizedBox(height: 20),
+                      ElevatedButton(
+                        onPressed: () {
+                          addPublish();
+                        },
+                        child: Text('Publish Lisitng'),
                       ),
                     ],
                   ),
@@ -440,4 +591,19 @@ class _AddListingState extends ConsumerState<AddListing> {
             ),
     );
   }
+}
+
+Widget _containerWork(Widget child) {
+  return Container(
+    padding: EdgeInsets.symmetric(vertical: 10, horizontal: 13),
+    decoration: BoxDecoration(
+      color: AppColors.onPrimary,
+      borderRadius: BorderRadius.circular(15),
+      border: Border.all(
+        color: AppColors.outline.withValues(alpha: 0.3),
+        width: 1.3,
+      ),
+    ),
+    child: child,
+  );
 }
