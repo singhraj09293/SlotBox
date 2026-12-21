@@ -180,8 +180,8 @@ class _ProviderHomeState extends ConsumerState<ProviderHome> {
                 MaterialPageRoute(builder: (_) => AddListing()),
               );
             },
-            label: Text('Add Listing'),
-            icon: Icon(Icons.add),
+            label: Text('Add Listing',style: AppText.titleMd.copyWith(color: AppColors.onPrimary),),
+            icon: Icon(Icons.add,color: AppColors.onPrimary,),
           ),
         );
       },
