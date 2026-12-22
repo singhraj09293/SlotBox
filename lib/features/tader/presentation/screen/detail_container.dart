@@ -113,36 +113,177 @@ class DetailContainer extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: 20, horizontal: 15),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.outlineVarient),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('Container Space', style: AppText.titleLg),
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          vertical: 5,
+                          horizontal: 10,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.secondaryContainer,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          '${container.remainingSpace}m³ left',
+                          style: AppText.bodyMd.copyWith(fontSize: 15),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 20),
+                  LinearProgressIndicator(
+                    value:
+                        (container.totalSpace - container.remainingSpace) /
+                        container.totalSpace,
+                    minHeight: 8,
+                    borderRadius: BorderRadius.circular(99),
+                    color: AppColors.secondary,
+                    backgroundColor: AppColors.outline.withValues(alpha: 0.3),
+                  ),
+                  SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      containerBox(
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text('Total'),
+                            Text(
+                              container.totalSpace.toString(),
+                              style: AppText.titleMd,
+                            ),
+                          ],
+                        ),
+                        AppColors.grey,
+                      ),
+                      containerBox(
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text('Booked'),
+                            Text(
+                              '${container.totalSpace - container.remainingSpace}',
+                              style: AppText.titleMd,
+                            ),
+                          ],
+                        ),
+                        AppColors.grey,
+                      ),
+                      containerBox(
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Remaning',
+                              style: AppText.bodyMd.copyWith(
+                                color: AppColors.onSecondaryContainer,
+                              ),
+                            ),
+                            Text(
+                              container.remainingSpace.toString(),
+                              style: AppText.titleMd.copyWith(
+                                color: AppColors.onSecondaryContainer,
+                              ),
+                            ),
+                          ],
+                        ),
+                        AppColors.secondaryContainer.withValues(alpha: 0.5),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 20),
+            Container(
+              padding: EdgeInsets.symmetric(vertical: 20, horizontal: 15),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(15),
+                border: Border.all(color: AppColors.outlineVarient),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      Text('Container Space', style: AppText.titleMd),
-                      LinearProgressIndicator(
-                        value:
-                            (container.totalSpace - container.remainingSpace) /
-                            container.totalSpace,
-                        minHeight: 8,
-                        borderRadius: BorderRadius.circular(99),
-                        color: AppColors.secondary,
-                        backgroundColor: AppColors.outline.withValues(
-                          alpha: 0.3,
+                      Container(
+                        padding: EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AppColors.primary,
                         ),
+                        child: Text(
+                          container.providerName[0].toUpperCase(),
+                          style: AppText.titleMd.copyWith(
+                            fontSize: 25,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 15),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            container.providerName,
+                            style: AppText.headlineMd,
+                          ),
+                          SizedBox(height: 7,),
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.verified_rounded,
+                                color: AppColors.secondary,
+                                size: 20,
+                              ),
+                             
+                              Text(
+                                'Verified Provider',
+                                style: AppText.bodyMd.copyWith(
+                                  color: AppColors.secondary,
+                                  fontSize: 15
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                     Spacer(),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(Icons.star, color: Colors.amber.shade800),
+                              Text('4.8', style: AppText.titleMd),
+                            ],
+                          ),
+                          SizedBox(height: 5),
+                          Text('43 reviews'),
+                        ],
                       ),
                     ],
                   ),
-                  SizedBox(height: 7),
-                  Row(children: [
-                    containerBox('Total','${container.totalSpace}',AppColors.outlineVarient,TextStyle(color: )),
-                    containerBox('Booked','${container.totalSpace-container.remainingSpace}', AppColors.outlineVarient),
-                    containerBox('Remaining', '${container.remainingSpace}',AppColors.secondary)
-                    ],
+                  SizedBox(height: 10),
+                  Divider(color: AppColors.outlineVarient, height: 0.7),
+                  SizedBox(height: 10),
+                  Text(
+                    '"Punctual pickup from Hingna MIDC and smooth customs gate-in at JNPT." — Recent exporter review',
+                    style: AppText.bodyMd,
                   ),
                 ],
               ),
             ),
+            
           ],
         ),
       ),
@@ -150,18 +291,13 @@ class DetailContainer extends StatelessWidget {
   }
 }
 
-Widget containerBox(String label, String text, Color color,TextStyle styleA,TextStyle styleB) {
+Widget containerBox(Widget con, Color color) {
   return Container(
-    padding: EdgeInsets.all(15),
+    padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
     decoration: BoxDecoration(
       color: color,
       borderRadius: BorderRadius.circular(12),
     ),
-    child: Column(
-      children: [
-        Text(label,style: styleA,),
-        Text(text, style: styleB,)
-      ],
-    ),
+    child: con,
   );
 }
