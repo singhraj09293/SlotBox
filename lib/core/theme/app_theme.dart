@@ -34,6 +34,14 @@ class AppTheme {
       focusedErrorBorder: _border(AppColors.error, 1.5),
       errorMaxLines: 2,
     ),
+    sliderTheme: SliderThemeData(
+      trackHeight: 10,
+      activeTrackColor: AppColors.secondary, 
+      inactiveTrackColor: AppColors.surfaceLow, 
+      thumbColor: AppColors.secondary,
+      thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 11),
+      overlayShape: SliderComponentShape.noOverlay, 
+    ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         minimumSize: Size(double.infinity, 53),

@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:slot_box/core/theme/app_colors.dart';
 import 'package:slot_box/core/theme/app_textstyle.dart';
 import 'package:slot_box/features/listener/domain/entities/container_listing.dart';
+import 'package:slot_box/features/tader/presentation/screen/container_booking.dart';
 
 class DetailContainer extends StatelessWidget {
   final ContainerListing container;
@@ -237,7 +238,7 @@ class DetailContainer extends StatelessWidget {
                             container.providerName,
                             style: AppText.headlineMd,
                           ),
-                          SizedBox(height: 7,),
+                          SizedBox(height: 7),
                           Row(
                             children: [
                               Icon(
@@ -245,19 +246,19 @@ class DetailContainer extends StatelessWidget {
                                 color: AppColors.secondary,
                                 size: 20,
                               ),
-                             
+
                               Text(
                                 'Verified Provider',
                                 style: AppText.bodyMd.copyWith(
                                   color: AppColors.secondary,
-                                  fontSize: 15
+                                  fontSize: 15,
                                 ),
                               ),
                             ],
                           ),
                         ],
                       ),
-                     Spacer(),
+                      Spacer(),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
@@ -283,7 +284,18 @@ class DetailContainer extends StatelessWidget {
                 ],
               ),
             ),
-            
+            Spacer(),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => ContainerBooking(id: container.id),
+                  ),
+                );
+              },
+              child: Text('Book Space'),
+            ),
           ],
         ),
       ),
