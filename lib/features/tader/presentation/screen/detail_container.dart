@@ -90,10 +90,11 @@ class DetailContainer extends StatelessWidget {
                           Icon(
                             Icons.watch_later_outlined,
                             color: AppColors.secondary,
+                            size: 25,
                           ),
                           SizedBox(width: 10),
                           Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Text('Est. Transit'),
                               Text(

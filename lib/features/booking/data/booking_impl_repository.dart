@@ -7,8 +7,7 @@ class BookingImplRepository extends BookingRepository {
   final _collection = 'bookings';
   @override
   Future<Booking> createBooking(Booking booking) {
-    // TODO: implement createBooking
-    throw UnimplementedError();
+    
   }
 
   @override
