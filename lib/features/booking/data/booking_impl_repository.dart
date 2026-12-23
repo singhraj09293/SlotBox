@@ -6,8 +6,41 @@ class BookingImplRepository extends BookingRepository {
   final _firestore = FirebaseFirestore.instance;
   final _collection = 'bookings';
   @override
-  Future<Booking> createBooking(Booking booking) {
-    
+  Future<Booking> createBooking(Booking booking) async {
+    final listingRef = _firestore.collection('listing').doc(booking.listingId);
+    final bookingRef = _firestore.collection(_collection).doc();
+    return _firestore.runTransaction((transaction) async {
+      final snapshot = await transaction.get(listingRef);
+      if (!snapshot.exists) {
+        throw Exception('Listing not found');
+      }
+      if (booking.spaceBooked <= 0) {
+        throw Exception('Enter a valid space');
+      }
+      final remaining = (snapshot['remainingSpace'] as num).toDouble();
+      if (remaining < booking.spaceBooked) {
+        throw Exception('Only $remaining m³ left');
+      }
+      final data = snapshot.data()!;
+      final price = (data['pricePerM3'] as num).toDouble();
+
+      final newBooking = booking.copyWith(
+        id: bookingRef.id,
+        providerId: data['providerId'] as String,
+        providerName: data['providerName'] as String,
+        fromCity: data['fromCity'] as String,
+        toCity: data['toPlace'] as String,
+        departureDate: (data['departureDate'] as Timestamp).toDate(),
+        pricePerM3: price,
+        amount: booking.spaceBooked * price * 1.05,
+        paymentStatus: PaymentStatus.pending,
+      );
+      transaction.set(bookingRef, newBooking.toMap());
+      transaction.update(listingRef, {
+        'remainingSpace': remaining - booking.spaceBooked,
+      });
+      return newBooking;
+    });
   }
 
   @override

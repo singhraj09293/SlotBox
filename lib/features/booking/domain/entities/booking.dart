@@ -75,4 +75,40 @@ class Booking {
       ),
     };
   }
+
+  Booking copyWith({
+    String? id,
+    String? listingId,
+    String? traderId,
+    String? providerName,
+    String? traderName,
+    String? providerId,
+    String? fromCity,
+    String? toCity,
+    DateTime? departureDate,
+    double? spaceBooked,
+    double? pricePerM3,
+    double? amount,
+    PaymentStatus? paymentStatus,
+    DateTime? createdAt,
+    DateTime? expireAt,
+  }) {
+    return Booking(
+      id: id ?? this.id,
+      listingId: listingId ?? this.listingId,
+      traderId: traderId ?? this.traderId,
+      providerName: providerName ?? this.providerName,
+      traderName: traderName ?? this.traderName,
+      providerId: providerId ?? this.providerId,
+      fromCity: fromCity ?? this.fromCity,
+      toCity: toCity ?? this.toCity,
+      departureDate: departureDate ?? this.departureDate,
+      spaceBooked: spaceBooked ?? this.spaceBooked,
+      pricePerM3: pricePerM3 ?? this.pricePerM3,
+      amount: amount ?? this.amount,
+      paymentStatus: paymentStatus ?? this.paymentStatus,
+      createdAt: createdAt ?? this.createdAt,
+      expireAt: expireAt ?? this.expireAt,
+    );
+  }
 }

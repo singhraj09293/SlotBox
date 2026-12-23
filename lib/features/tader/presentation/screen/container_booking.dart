@@ -1,9 +1,12 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:slot_box/core/theme/app_colors.dart';
 import 'package:slot_box/core/theme/app_textstyle.dart';
 import 'package:slot_box/core/utilities/error_message.dart';
+import 'package:slot_box/features/auth/presentation/provider/auth_provider.dart';
+import 'package:slot_box/features/booking/domain/entities/booking.dart';
 import 'package:slot_box/features/listener/presentation/provider/listing_provider.dart';
 
 class ContainerBooking extends ConsumerStatefulWidget {
@@ -16,6 +19,47 @@ class ContainerBooking extends ConsumerStatefulWidget {
 
 class _ContainerBookingState extends ConsumerState<ContainerBooking> {
   int selectedMeter = 1;
+  bool isLoading = false;
+  Future<void> _book() async {
+    final uid = ref.read(authStateProvider).value;
+    final user = ref.read(userProvider).value;
+    if (user == null || uid == null) return;
+    setState(() {
+      isLoading = true;
+    });
+    try {
+      final booking = Booking(
+        id: '',
+        listingId: widget.id,
+        traderId: user.uid,
+        providerName: '',
+        fromCity: '',
+        toCity: '',
+        departureDate: DateTime.now(),
+        spaceBooked: selectedMeter.toDouble(),
+        pricePerM3: 0,
+        amount: 0,
+        paymentStatus: PaymentStatus.pending,
+        createdAt: null,
+        traderName: '',
+        providerId: '',
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Booking created. Payment pending.')),
+      );
+      Navigator.pop(context);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(firendlyError(e))));
+    } finally {
+      setState(() {
+        isLoading = false;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -258,11 +302,13 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
                 Spacer(),
                 ElevatedButton(
                   onPressed: () {
-                    
+                    isLoading ? null : _book();
                   },
-                  child: Text(
-                    'Proceed to Pay ${NumberFormat.currency(locale: 'en_IN', symbol: '₹', decimalDigits: 0).format(total)}',
-                  ),
+                  child: isLoading
+                      ? CircularProgressIndicator()
+                      : Text(
+                          'Proceed to Pay ${NumberFormat.currency(locale: 'en_IN', symbol: '₹', decimalDigits: 0).format(total)}',
+                        ),
                 ),
               ],
             ),
