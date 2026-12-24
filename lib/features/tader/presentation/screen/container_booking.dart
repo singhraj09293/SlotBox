@@ -7,6 +7,7 @@ import 'package:slot_box/core/theme/app_textstyle.dart';
 import 'package:slot_box/core/utilities/error_message.dart';
 import 'package:slot_box/features/auth/presentation/provider/auth_provider.dart';
 import 'package:slot_box/features/booking/domain/entities/booking.dart';
+import 'package:slot_box/features/booking/presentation/provider/booking_provider.dart';
 import 'package:slot_box/features/listener/presentation/provider/listing_provider.dart';
 
 class ContainerBooking extends ConsumerStatefulWidget {
@@ -21,6 +22,7 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
   int selectedMeter = 1;
   bool isLoading = false;
   Future<void> _book() async {
+    print('onpressed called');
     final uid = ref.read(authStateProvider).value;
     final user = ref.read(userProvider).value;
     if (user == null || uid == null) return;
@@ -28,6 +30,7 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
       isLoading = true;
     });
     try {
+      print('try called');
       final booking = Booking(
         id: '',
         listingId: widget.id,
@@ -44,11 +47,19 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
         traderName: '',
         providerId: '',
       );
+      await ref.read(bookingRepoProvider).createBooking(booking);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Booking created. Payment pending.')),
+        SnackBar(
+          duration: Duration(seconds: 5),
+          backgroundColor: AppColors.primary,
+          content: Text(
+            'Booking created. Payment pending.',
+            style: AppText.titleMd.copyWith(),
+          ),
+        ),
       );
-      Navigator.pop(context);
+      Navigator.of(context)..pop()..pop();
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -302,7 +313,7 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
                 Spacer(),
                 ElevatedButton(
                   onPressed: () {
-                    isLoading ? null : _book();
+                    _book();
                   },
                   child: isLoading
                       ? CircularProgressIndicator()
