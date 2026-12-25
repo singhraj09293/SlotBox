@@ -8,7 +8,9 @@ import 'package:slot_box/core/utilities/error_message.dart';
 import 'package:slot_box/features/auth/presentation/provider/auth_provider.dart';
 import 'package:slot_box/features/booking/domain/entities/booking.dart';
 import 'package:slot_box/features/booking/presentation/provider/booking_provider.dart';
+import 'package:slot_box/features/listener/domain/entities/container_types.dart';
 import 'package:slot_box/features/listener/presentation/provider/listing_provider.dart';
+import 'package:slot_box/features/tader/presentation/screen/confirm_booking.dart';
 
 class ContainerBooking extends ConsumerStatefulWidget {
   final String id;
@@ -30,11 +32,10 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
       isLoading = true;
     });
     try {
-      print('try called');
       final booking = Booking(
         id: '',
         listingId: widget.id,
-        traderId: user.uid,
+        traderId: uid,
         providerName: '',
         fromCity: '',
         toCity: '',
@@ -44,10 +45,15 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
         amount: 0,
         paymentStatus: PaymentStatus.pending,
         createdAt: null,
-        traderName: '',
+        traderName: user.name,
         providerId: '',
+        size: ContainerSize.ft20,
       );
-      await ref.read(bookingRepoProvider).createBooking(booking);
+      final saved = await ref
+          .read(bookingRepoProvider)
+          .createBooking(booking)
+          .timeout(Duration(seconds: 15));
+      print('after call');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -59,16 +65,21 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
           ),
         ),
       );
-      Navigator.of(context)..pop()..pop();
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => ConfirmBooking(id: saved.id)),
+      );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(firendlyError(e))));
     } finally {
-      setState(() {
-        isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
     }
   }
 
@@ -313,10 +324,10 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
                 Spacer(),
                 ElevatedButton(
                   onPressed: () {
-                    _book();
+                    isLoading ? null : _book();
                   },
                   child: isLoading
-                      ? CircularProgressIndicator()
+                      ? CircularProgressIndicator(color: AppColors.onPrimary)
                       : Text(
                           'Proceed to Pay ${NumberFormat.currency(locale: 'en_IN', symbol: '₹', decimalDigits: 0).format(total)}',
                         ),

@@ -12,14 +12,14 @@ final traderBookingProvider = StreamProvider<List<Booking>>((ref) {
   if (uid == null) return Stream.value([]);
   return ref.watch(bookingRepoProvider).watchTraderBooking(uid);
 });
+
 final providerBookingProvider = StreamProvider<List<Booking>>((ref) {
   final uid = ref.watch(authStateProvider).value;
   if (uid == null) return Stream.value([]);
   return ref.watch(bookingRepoProvider).watchProviderBooking(uid);
 });
-final watchBookingProvider = StreamProvider.autoDispose.family<Booking?, String>((
-  ref,
-  id,
-) {
-  return ref.watch(bookingRepoProvider).watchBooking(id);
-});
+
+final watchBookingProvider = StreamProvider.autoDispose
+    .family<Booking?, String>((ref, id) {
+      return ref.watch(bookingRepoProvider).watchBooking(id);
+    });

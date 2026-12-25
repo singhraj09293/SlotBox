@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:slot_box/features/booking/domain/entities/booking.dart';
 import 'package:slot_box/features/booking/domain/repository/booking_repository.dart';
+import 'package:slot_box/features/listener/domain/entities/container_types.dart';
 
 class BookingImplRepository extends BookingRepository {
   final _firestore = FirebaseFirestore.instance;
@@ -34,6 +35,7 @@ class BookingImplRepository extends BookingRepository {
         pricePerM3: price,
         amount: booking.spaceBooked * price * 1.05,
         paymentStatus: PaymentStatus.pending,
+        size: ContainerSize.values.byName(data['size'] as String),
       );
       transaction.set(bookingRef, newBooking.toMap());
       transaction.update(listingRef, {

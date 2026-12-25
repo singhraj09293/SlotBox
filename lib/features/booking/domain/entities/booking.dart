@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:slot_box/features/listener/domain/entities/container_types.dart';
 
 enum PaymentStatus { paid, pending, canceled }
 
@@ -11,6 +12,7 @@ class Booking {
   final String providerId;
   final String fromCity;
   final String toCity;
+  final ContainerSize size;
   final DateTime departureDate;
   final double spaceBooked;
   final double pricePerM3;
@@ -32,6 +34,7 @@ class Booking {
     required this.amount,
     required this.paymentStatus,
     required this.createdAt,
+    required this.size,
     this.expireAt,
     required this.traderName,
     required this.providerId,
@@ -47,6 +50,7 @@ class Booking {
       fromCity: map['fromCity'] as String,
       toCity: map['toCity'] as String,
       departureDate: (map['departureDate'] as Timestamp).toDate(),
+      size: ContainerSize.values.byName((map['size'] as String?) ?? 'ft20'),
       spaceBooked: (map['spaceBooked'] as num).toDouble(),
       pricePerM3: (map['pricePerM3'] as num).toDouble(),
       amount: (map['amount'] as num).toDouble(),
@@ -68,6 +72,7 @@ class Booking {
       'spaceBooked': spaceBooked,
       'pricePerM3': pricePerM3,
       'amount': amount,
+      'size': size,
       'paymentStatus': paymentStatus.name,
       'createdAt': FieldValue.serverTimestamp(),
       'expireAt': Timestamp.fromDate(
@@ -92,6 +97,7 @@ class Booking {
     PaymentStatus? paymentStatus,
     DateTime? createdAt,
     DateTime? expireAt,
+    ContainerSize? size,
   }) {
     return Booking(
       id: id ?? this.id,
@@ -109,6 +115,7 @@ class Booking {
       paymentStatus: paymentStatus ?? this.paymentStatus,
       createdAt: createdAt ?? this.createdAt,
       expireAt: expireAt ?? this.expireAt,
+      size: size ?? this.size,
     );
   }
 }

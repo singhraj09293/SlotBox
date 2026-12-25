@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/rendering.dart';
 
@@ -32,6 +34,9 @@ String firendlyError(Object e) {
     if (e.code == 'permission-denied') {
       return "You don't have permission to do that.";
     }
+  }
+  if (e is TimeoutException) {
+    return 'This is taking too long. Check your internet and try again.';
   }
   return 'Something went wrong. Please try again.';
 }
