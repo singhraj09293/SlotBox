@@ -510,7 +510,7 @@ class _AddListingState extends ConsumerState<AddListing> {
                             return 'Max 33 m³ for a 20 ft container';
                           }
                           if (selectedSize == ContainerSize.ft40 &&
-                              space > 33) {
+                              space > 67) {
                             return 'Max 67 m³ for a 40 ft container';
                           }
                           return null;

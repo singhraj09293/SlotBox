@@ -67,7 +67,7 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
           ),
         ),
       );
-      Navigator.push(
+      Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => ConfirmBooking(id: saved.id)),
       );

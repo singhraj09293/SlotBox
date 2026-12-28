@@ -9,6 +9,7 @@ import 'package:slot_box/features/auth/presentation/screen/waiting_screen.dart';
 import 'package:slot_box/features/auth/presentation/screen/welcome_screen.dart';
 import 'package:slot_box/features/provider/presentation/screens/main_screen.dart';
 import 'package:slot_box/features/provider/presentation/screens/provider_home.dart';
+import 'package:slot_box/features/tader/presentation/screen/trader_shell.dart';
 
 class AuthGate extends ConsumerWidget {
   const AuthGate({super.key});
@@ -37,7 +38,7 @@ class AuthGate extends ConsumerWidget {
             if (v.approved == true && v.role == UserRole.provider) {
               return MainScreen();
             }
-            return TraderHome();
+            return TraderShell();
           },
           error: (e, st) {
             return Scaffold(body: Center(child: Text(firendlyError(e))));
