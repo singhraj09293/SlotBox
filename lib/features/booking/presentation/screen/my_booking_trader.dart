@@ -24,7 +24,7 @@ class _MyBookingTraderState extends State<MyBookingTrader> {
             ),
             child: Row(
               children: [
-                Conta
+                Container(),
               ],
             ),
           )

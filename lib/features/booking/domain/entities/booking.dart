@@ -72,7 +72,7 @@ class Booking {
       'spaceBooked': spaceBooked,
       'pricePerM3': pricePerM3,
       'amount': amount,
-      'size': size,
+      'size': size.name,
       'paymentStatus': paymentStatus.name,
       'createdAt': FieldValue.serverTimestamp(),
       'expireAt': Timestamp.fromDate(

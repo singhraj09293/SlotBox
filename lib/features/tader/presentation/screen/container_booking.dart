@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,6 +7,7 @@ import 'package:slot_box/core/theme/app_colors.dart';
 import 'package:slot_box/core/theme/app_textstyle.dart';
 import 'package:slot_box/core/utilities/error_message.dart';
 import 'package:slot_box/features/auth/presentation/provider/auth_provider.dart';
+import 'package:slot_box/features/booking/data/booking_impl_repository.dart';
 import 'package:slot_box/features/booking/domain/entities/booking.dart';
 import 'package:slot_box/features/booking/presentation/provider/booking_provider.dart';
 import 'package:slot_box/features/listener/domain/entities/container_types.dart';
@@ -32,6 +34,7 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
       isLoading = true;
     });
     try {
+      
       final booking = Booking(
         id: '',
         listingId: widget.id,
@@ -52,8 +55,7 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
       final saved = await ref
           .read(bookingRepoProvider)
           .createBooking(booking)
-          .timeout(Duration(seconds: 15));
-      print('after call');
+          .timeout(Duration(seconds: 60));
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -69,11 +71,13 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
         context,
         MaterialPageRoute(builder: (_) => ConfirmBooking(id: saved.id)),
       );
-    } catch (e) {
+    } catch (e, st) {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(firendlyError(e))));
+      debugPrint('STOPPED AT: $lastStep | $e');
+      debugPrintStack(stackTrace: st);
     } finally {
       if (mounted) {
         setState(() {

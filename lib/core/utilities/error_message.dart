@@ -38,5 +38,9 @@ String firendlyError(Object e) {
   if (e is TimeoutException) {
     return 'This is taking too long. Check your internet and try again.';
   }
+  final text = e.toString();
+  if (text.startsWith('Exception: ')) {
+    return text.replaceFirst('Exception: ', '');
+  }
   return 'Something went wrong. Please try again.';
 }
