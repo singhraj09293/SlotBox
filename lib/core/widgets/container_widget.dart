@@ -7,7 +7,7 @@ Widget containerWidget(Widget w) {
     decoration: BoxDecoration(
       color: Colors.white,
       border: Border.all(color: AppColors.outlineVarient, width: 1.5),
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(20),
     ),
     child: w,
   );

@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:slot_box/features/listener/domain/entities/container_types.dart';
 
-enum PaymentStatus { paid, pending, canceled }
+enum PaymentStatus { paid, pending, cancelled }
 
 class Booking {
   final String id;
