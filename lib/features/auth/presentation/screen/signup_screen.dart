@@ -102,7 +102,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                               color: selectedRole == UserRole.trader
                                   ? AppColors.primary
                                   : AppColors.outline,
-                              width: selectedRole == UserRole.trader ? 2 : 1,
+                              width: selectedRole == UserRole.trader ? 2 : 0.5,
                             ),
                           ),
                           child: Row(
@@ -161,7 +161,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                               color: selectedRole == UserRole.provider
                                   ? AppColors.primary
                                   : AppColors.outline,
-                              width: selectedRole == UserRole.provider ? 2 : 1,
+                              width: selectedRole == UserRole.provider ? 2 : 0.5,
                             ),
                           ),
                           child: Row(

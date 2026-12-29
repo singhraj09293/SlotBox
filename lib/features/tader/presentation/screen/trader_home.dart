@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:slot_box/core/theme/app_colors.dart';
 import 'package:slot_box/core/theme/app_textstyle.dart';
 import 'package:slot_box/core/utilities/error_message.dart';
+import 'package:slot_box/features/auth/presentation/provider/auth_provider.dart';
 import 'package:slot_box/features/listener/presentation/provider/listing_provider.dart';
 import 'package:slot_box/features/tader/presentation/screen/detail_container.dart';
 
@@ -21,21 +22,27 @@ class _TraderHomeState extends ConsumerState<TraderHome> {
   @override
   Widget build(BuildContext context) {
     final trader = ref.watch(allListingProvider);
+    final user = ref.read(userProvider).value;
     return trader.when(
       data: (list) {
         return Scaffold(
           appBar: AppBar(
-            title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Namaste!',
-                  style: AppText.headlineMd.copyWith(
-                    color: AppColors.onSecondaryContainer,
+            title: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Namaste ${user?.name}!',
+                    style: AppText.bodyMd.copyWith(
+                      color: AppColors.onSecondaryContainer,
+                      fontSize: 14
+                    ),
                   ),
-                ),
-                Text('Book Container Space', style: AppText.titleLg),
-              ],
+                  
+                  Text('Book Container Space', style: AppText.titleLg),
+                ],
+              ),
             ),
           ),
           body: ListView.separated(
@@ -56,17 +63,11 @@ class _TraderHomeState extends ConsumerState<TraderHome> {
                     );
                   },
                   child: Container(
-                    padding: EdgeInsets.symmetric(
-                      vertical: 10,
-                      horizontal: 17,
-                    ),
+                    padding: EdgeInsets.symmetric(vertical: 10, horizontal: 17),
                     decoration: BoxDecoration(
                       color: AppColors.onPrimary,
                       borderRadius: BorderRadius.circular(15),
-                      border: Border.all(
-                        color: AppColors.outline,
-                        width: 1,
-                      ),
+                      border: Border.all(color: AppColors.outline, width: 1),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,9 +89,7 @@ class _TraderHomeState extends ConsumerState<TraderHome> {
                               ),
                               child: Text(
                                 '${listing.remainingSpace}m³ left',
-                                style: AppText.titleMd.copyWith(
-                                  fontSize: 15,
-                                ),
+                                style: AppText.titleMd.copyWith(fontSize: 15),
                               ),
                             ),
                           ],
@@ -102,8 +101,7 @@ class _TraderHomeState extends ConsumerState<TraderHome> {
                         SizedBox(height: 10),
                         LinearProgressIndicator(
                           value:
-                              (listing.totalSpace -
-                                  listing.remainingSpace) /
+                              (listing.totalSpace - listing.remainingSpace) /
                               listing.totalSpace,
                           minHeight: 8,
                           borderRadius: BorderRadius.circular(99),
@@ -113,14 +111,11 @@ class _TraderHomeState extends ConsumerState<TraderHome> {
                           ),
                         ),
                         SizedBox(height: 15),
-                    
+
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              listing.providerName,
-                              style: AppText.bodyMd,
-                            ),
+                            Text(listing.providerName, style: AppText.bodyMd),
                             Text(
                               '₹${listing.pricePerM3}/m³',
                               style: AppText.titleLg,

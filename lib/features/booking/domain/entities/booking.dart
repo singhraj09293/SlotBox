@@ -13,6 +13,7 @@ class Booking {
   final String fromCity;
   final String toCity;
   final ContainerSize size;
+  final ContainerTypes type;
   final DateTime departureDate;
   final double spaceBooked;
   final double pricePerM3;
@@ -31,6 +32,7 @@ class Booking {
     required this.departureDate,
     required this.spaceBooked,
     required this.pricePerM3,
+    required this.type,
     required this.amount,
     required this.paymentStatus,
     required this.createdAt,
@@ -51,6 +53,7 @@ class Booking {
       toCity: map['toCity'] as String,
       departureDate: (map['departureDate'] as Timestamp).toDate(),
       size: ContainerSize.values.byName((map['size'] as String?) ?? 'ft20'),
+      type: ContainerTypes.values.byName((map['type'] as String?) ?? 'general'),
       spaceBooked: (map['spaceBooked'] as num).toDouble(),
       pricePerM3: (map['pricePerM3'] as num).toDouble(),
       amount: (map['amount'] as num).toDouble(),
@@ -73,6 +76,7 @@ class Booking {
       'pricePerM3': pricePerM3,
       'amount': amount,
       'size': size.name,
+      'type': type.name,
       'paymentStatus': paymentStatus.name,
       'createdAt': FieldValue.serverTimestamp(),
       'expireAt': Timestamp.fromDate(
@@ -98,6 +102,7 @@ class Booking {
     DateTime? createdAt,
     DateTime? expireAt,
     ContainerSize? size,
+    ContainerTypes? type,
   }) {
     return Booking(
       id: id ?? this.id,
@@ -116,6 +121,7 @@ class Booking {
       createdAt: createdAt ?? this.createdAt,
       expireAt: expireAt ?? this.expireAt,
       size: size ?? this.size,
+      type: type ?? this.type,
     );
   }
 }

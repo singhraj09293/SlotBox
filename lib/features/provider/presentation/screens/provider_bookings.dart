@@ -24,11 +24,12 @@ class _ProviderBookingsState extends ConsumerState<ProviderBookings> {
           return Scaffold(
             appBar: AppBar(
               title: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Bookings', style: AppText.labelLg),
+                  Text('Bookings', style: AppText.headlineLg),
                   Text(
                     'Tap any booking to chat with the exporter',
-                    style: AppText.bodySm,
+                    style: AppText.bodyMd,
                   ),
                 ],
               ),
@@ -41,72 +42,78 @@ class _ProviderBookingsState extends ConsumerState<ProviderBookings> {
         return Scaffold(
           appBar: AppBar(
             title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Bookings', style: AppText.labelLg),
+                Text('Bookings', style: AppText.headlineMd),
                 Text(
                   'Tap any booking to chat with the exporter',
-                  style: AppText.bodySm,
+                  style: AppText.bodyMd,
                 ),
               ],
             ),
           ),
-          body: ListView.separated(
-            itemBuilder: (context, index) {
-              final pro = bookin[index];
-              return Container(
-                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: AppColors.outlineVarient,
-                    width: 1.5,
+          body: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 5.0,horizontal: 15),
+            child: ListView.separated(
+              itemBuilder: (context, index) {
+                final pro = bookin[index];
+                return Container(
+                  padding: EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: AppColors.outlineVarient,
+                      width: 1.5,
+                    ),
                   ),
-                ),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(pro.traderName, style: AppText.titleLg),
-                        statusBadge(pro.paymentStatus),
-                      ],
-                    ),
-                    Text(
-                      '${pro.fromCity} → ${pro.toCity} • ${DateFormat('dd MMM').format(pro.departureDate)}',
-                      style: AppText.bodyMd,
-                    ),
-                    Divider(
-                      thickness: 0.5,
-                      height: 24,
-                      color: Colors.grey.shade300,
-                    ),
-                    SizedBox(height: 5),
-                    Row(
-                      children: [
-                        Text(
-                          '${pro.spaceBooked} m³ booked',
-                          style: AppText.bodyMd,
-                        ),
-                        SizedBox(width: 10,),
-                        Text(
-                          NumberFormat.currency(
-                            locale: 'en_IN',
-                            symbol: '₹',
-                            decimalDigits: 0,
-                          ).format(pro.amount),
-                          style: AppText.titleLg.copyWith(fontSize: 20),
-                        ),
-                        Spacer(),
-                        Icon(Icons.message,color: AppColors.secondary,),
-                        Text('Chat',style: AppText.titleMd.copyWith(color: AppColors.secondary),),
-                      ],
-                    ),
-                  ],
-                ),
-              );
-            },
-            separatorBuilder: ((context, index) => SizedBox(height: 10)),
-            itemCount: bookin.length,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(pro.traderName, style: AppText.titleLg),
+                          statusBadge(pro.paymentStatus),
+                        ],
+                      ),
+                      Text(
+                        '${pro.fromCity} → ${pro.toCity} • ${DateFormat('dd MMM').format(pro.departureDate)}',
+                        style: AppText.bodyMd,
+                      ),
+                      Divider(
+                        thickness: 0.5,
+                        height: 24,
+                        color: Colors.grey.shade300,
+                      ),
+                      SizedBox(height: 5),
+                      Row(
+                        children: [
+                          Text(
+                            '${pro.spaceBooked} m³ booked',
+                            style: AppText.bodyMd,
+                          ),
+                          SizedBox(width: 10,),
+                          Text(
+                            NumberFormat.currency(
+                              locale: 'en_IN',
+                              symbol: '₹',
+                              decimalDigits: 0,
+                            ).format(pro.amount),
+                            style: AppText.titleLg.copyWith(fontSize: 20),
+                          ),
+                          Spacer(),
+                          Icon(Icons.message,color: AppColors.secondary,size: 18,),
+                          SizedBox(width: 5,),
+                          Text('Chat',style: AppText.titleMd.copyWith(color: AppColors.secondary),),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
+              },
+              separatorBuilder: ((context, index) => SizedBox(height: 10)),
+              itemCount: bookin.length,
+            ),
           ),
         );
       },

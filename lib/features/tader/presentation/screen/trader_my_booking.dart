@@ -7,7 +7,7 @@ import 'package:slot_box/core/utilities/error_message.dart';
 import 'package:slot_box/core/widgets/container_widget.dart';
 import 'package:slot_box/features/booking/domain/entities/booking.dart';
 import 'package:slot_box/features/booking/presentation/provider/booking_provider.dart';
-import 'package:slot_box/features/tader/presentation/screen/detail_container.dart';
+import 'package:slot_box/features/tader/presentation/screen/booking_details.dart';
 
 class TraderMyBooking extends StatefulWidget {
   const TraderMyBooking({super.key});
@@ -138,56 +138,62 @@ class _UpComingState extends ConsumerState<UpComing> {
         return ListView.separated(
           itemBuilder: (context, index) {
             final con = upComing[index];
-            return containerWidget(
-              Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(bookingCode(con.id)),
-                      statusBadge(con.paymentStatus),
-                    ],
-                  ),
+            return GestureDetector(
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => BookingDetails(id: con.id)),
+              ),
+              child: containerWidget(
+                Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(bookingCode(con.id)),
+                        statusBadge(con.paymentStatus),
+                      ],
+                    ),
 
-                  Row(
-                    children: [
-                      Text(con.fromCity, style: AppText.headlineMd),
-                      SizedBox(width: 3),
-                      Icon(Icons.arrow_forward, size: 26),
-                      SizedBox(width: 3),
-                      Text(con.toCity, style: AppText.headlineMd),
-                    ],
-                  ),
+                    Row(
+                      children: [
+                        Text(con.fromCity, style: AppText.headlineMd),
+                        SizedBox(width: 3),
+                        Icon(Icons.arrow_forward, size: 26),
+                        SizedBox(width: 3),
+                        Text(con.toCity, style: AppText.headlineMd),
+                      ],
+                    ),
 
-                  Divider(
-                    thickness: 0.5,
-                    height: 24,
-                    color: Colors.grey.shade300,
-                  ),
-                  SizedBox(height: 5),
-                  Row(
-                    children: [
-                      Text(
-                        '${con.spaceBooked.round()} m³  •',
-                        style: AppText.bodyMd.copyWith(fontSize: 18),
-                      ),
-                      SizedBox(width: 7),
-                      Text(
-                        DateFormat('dd MMM yyyy').format(con.departureDate),
-                        style: AppText.bodyMd.copyWith(fontSize: 18),
-                      ),
-                      Spacer(),
-                      Text(
-                        NumberFormat.currency(
-                          locale: 'en_IN',
-                          symbol: '₹',
-                          decimalDigits: 0,
-                        ).format(con.amount),
-                        style: AppText.titleLg.copyWith(fontSize: 20),
-                      ),
-                    ],
-                  ),
-                ],
+                    Divider(
+                      thickness: 0.5,
+                      height: 24,
+                      color: Colors.grey.shade300,
+                    ),
+                    SizedBox(height: 5),
+                    Row(
+                      children: [
+                        Text(
+                          '${con.spaceBooked.round()} m³  •',
+                          style: AppText.bodyMd.copyWith(fontSize: 18),
+                        ),
+                        SizedBox(width: 7),
+                        Text(
+                          DateFormat('dd MMM yyyy').format(con.departureDate),
+                          style: AppText.bodyMd.copyWith(fontSize: 18),
+                        ),
+                        Spacer(),
+                        Text(
+                          NumberFormat.currency(
+                            locale: 'en_IN',
+                            symbol: '₹',
+                            decimalDigits: 0,
+                          ).format(con.amount),
+                          style: AppText.titleLg.copyWith(fontSize: 20),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             );
           },
@@ -352,12 +358,15 @@ Widget statusBadge(PaymentStatus status, {bool isPast = false}) {
     textColor = Colors.grey.shade700;
   }
   return Container(
-    padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+    padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 15),
     decoration: BoxDecoration(
       color: bgColor,
       borderRadius: BorderRadius.circular(30),
     ),
-    child: Text(label, style: AppText.titleMd.copyWith(color: textColor)),
+    child: Text(
+      label,
+      style: AppText.titleMd.copyWith(color: textColor, fontSize: 15),
+    ),
   );
 }
 

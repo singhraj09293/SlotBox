@@ -34,7 +34,6 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
       isLoading = true;
     });
     try {
-      
       final booking = Booking(
         id: '',
         listingId: widget.id,
@@ -51,6 +50,7 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
         traderName: user.name,
         providerId: '',
         size: ContainerSize.ft20,
+        type: ContainerTypes.general,
       );
       final saved = await ref
           .read(bookingRepoProvider)
