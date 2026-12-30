@@ -7,6 +7,7 @@ import 'package:slot_box/core/utilities/error_message.dart';
 import 'package:slot_box/core/widgets/container_widget.dart';
 import 'package:slot_box/features/booking/domain/entities/booking.dart';
 import 'package:slot_box/features/booking/presentation/provider/booking_provider.dart';
+import 'package:slot_box/features/chats/presentation/screen/chat_screen.dart';
 import 'package:slot_box/features/tader/presentation/screen/trader_my_booking.dart';
 
 class BookingDetails extends ConsumerStatefulWidget {
@@ -171,7 +172,17 @@ class _BookingDetailsState extends ConsumerState<BookingDetails> {
                 ),
                 Spacer(),
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => ChatScreen(
+                          id: booking.id,
+                          name: booking.providerName,
+                        ),
+                      ),
+                    );
+                  },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

@@ -57,7 +57,9 @@ class _ForgetPasswordState extends ConsumerState<ForgetPassword> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Forget Password', style: AppText.headlineMd)),
+      appBar: AppBar(
+             titleSpacing: 0,
+        title: Text('Forget Password', style: AppText.headlineMd)),
       body: isLoading
           ? Center(child: CircularProgressIndicator(color: AppColors.primary))
           : Padding(

@@ -5,6 +5,7 @@ import 'package:slot_box/core/theme/app_colors.dart';
 import 'package:slot_box/core/theme/app_textstyle.dart';
 import 'package:slot_box/core/utilities/error_message.dart';
 import 'package:slot_box/features/booking/presentation/provider/booking_provider.dart';
+import 'package:slot_box/features/chats/presentation/screen/chat_screen.dart';
 import 'package:slot_box/features/tader/presentation/screen/trader_my_booking.dart';
 
 class ProviderBookings extends ConsumerStatefulWidget {
@@ -53,7 +54,7 @@ class _ProviderBookingsState extends ConsumerState<ProviderBookings> {
             ),
           ),
           body: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 5.0,horizontal: 15),
+            padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 15),
             child: ListView.separated(
               itemBuilder: (context, index) {
                 final pro = bookin[index];
@@ -92,7 +93,7 @@ class _ProviderBookingsState extends ConsumerState<ProviderBookings> {
                             '${pro.spaceBooked} m³ booked',
                             style: AppText.bodyMd,
                           ),
-                          SizedBox(width: 10,),
+                          SizedBox(width: 10),
                           Text(
                             NumberFormat.currency(
                               locale: 'en_IN',
@@ -102,9 +103,29 @@ class _ProviderBookingsState extends ConsumerState<ProviderBookings> {
                             style: AppText.titleLg.copyWith(fontSize: 20),
                           ),
                           Spacer(),
-                          Icon(Icons.message,color: AppColors.secondary,size: 18,),
-                          SizedBox(width: 5,),
-                          Text('Chat',style: AppText.titleMd.copyWith(color: AppColors.secondary),),
+                          Icon(
+                            Icons.message,
+                            color: AppColors.secondary,
+                            size: 18,
+                          ),
+                          SizedBox(width: 5),
+                          GestureDetector(
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => ChatScreen(
+                                  id: pro.id,
+                                  name: pro.traderName,
+                                ),
+                              ),
+                            ),
+                            child: Text(
+                              'Chat',
+                              style: AppText.titleMd.copyWith(
+                                color: AppColors.secondary,
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ],

@@ -21,7 +21,7 @@ class MessageRepositoryImpl extends MessageRepository {
   Stream<List<Message>> watchMessage(String bookingId) {
     return _message(
       bookingId,
-    ).orderBy('sentAt', descending: true).snapshots().map((snapshot) {
+    ).orderBy('sendAt', descending: true).snapshots().map((snapshot) {
       return snapshot.docs.map((docs) {
         return Message.fromMap(docs.data(), docs.id);
       }).toList();

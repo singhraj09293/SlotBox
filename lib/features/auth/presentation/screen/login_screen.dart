@@ -56,6 +56,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+             titleSpacing: 0,
         title: Padding(
           padding: const EdgeInsets.all(8.0),
           child: Row(

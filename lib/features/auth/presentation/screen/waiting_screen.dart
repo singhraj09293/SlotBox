@@ -17,6 +17,7 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
     final id = FirebaseAuth.instance.currentUser!.email;
     return Scaffold(
       appBar: AppBar(
+             titleSpacing: 0,
         title: Row(
           children: [
             Container(
