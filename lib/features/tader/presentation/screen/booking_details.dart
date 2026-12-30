@@ -18,18 +18,6 @@ class BookingDetails extends ConsumerStatefulWidget {
 }
 
 class _BookingDetailsState extends ConsumerState<BookingDetails> {
-  String initalName(String name) {
-    final parts = name.trim().split(' ');
-    String result = '';
-    if (parts.first.isNotEmpty) {
-      result = parts.first[0];
-    }
-    if (parts.length > 1) {
-      result = result + parts.last[0];
-    }
-    return result.toUpperCase();
-  }
-
   @override
   Widget build(BuildContext context) {
     final detail = ref.watch(watchBookingProvider(widget.id));
@@ -248,4 +236,16 @@ class _BookingDetailsState extends ConsumerState<BookingDetails> {
       ),
     );
   }
+}
+
+String initalName(String name) {
+  final parts = name.trim().split(' ');
+  String result = '';
+  if (parts.first.isNotEmpty) {
+    result = parts.first[0];
+  }
+  if (parts.length > 1) {
+    result = result + parts.last[0];
+  }
+  return result.toUpperCase();
 }
