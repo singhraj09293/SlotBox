@@ -18,30 +18,57 @@ class BookingDetails extends ConsumerStatefulWidget {
 }
 
 class _BookingDetailsState extends ConsumerState<BookingDetails> {
+  String initalName(String name) {
+    final parts = name.trim().split(' ');
+    String result = '';
+    if (parts.first.isNotEmpty) {
+      result = parts.first[0];
+    }
+    if (parts.length > 1) {
+      result = result + parts.last[0];
+    }
+    return result.toUpperCase();
+  }
+
   @override
   Widget build(BuildContext context) {
     final detail = ref.watch(watchBookingProvider(widget.id));
+    final booking = detail.value; // loading mein null
+    String subtitle = '';
+    bool isPast = false;
+
+    if (booking != null) {
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      isPast = booking.departureDate.isBefore(today);
+      subtitle = isPast ? 'Completed Booking' : 'Upcoming Booking';
+
+      if (booking.paymentStatus == PaymentStatus.cancelled) {
+        subtitle = 'Booking Cancelled';
+      } else if (booking.paymentStatus == PaymentStatus.pending) {
+        subtitle = isPast ? 'Not Paid in Time' : 'Payment Pending';
+      }
+    }
     return Scaffold(
       appBar: AppBar(
         title: Text(
           'Booking ${bookingCode(detail.value!.id)}',
-          style: AppText.headlineMd,
+          style: AppText.headlineMd.copyWith(fontSize: 20),
         ),
+        actions: [
+          if (booking != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 15),
+              child: statusBadge(booking.paymentStatus, isPast: isPast),
+            ),
+        ],
       ),
       body: detail.when(
         data: (booking) {
           if (booking == null) {
             return Center(child: Text('Booking not found :('));
           }
-          final now = DateTime.now();
-          final today = DateTime(now.year, now.month, now.day);
-          final isPast = booking.departureDate.isBefore(today);
-          String subtitle = isPast ? 'Completed Booking' : 'Upcoming Booking';
-          if (booking.paymentStatus == PaymentStatus.cancelled) {
-            subtitle = 'Booking cancelled';
-          } else if (booking.paymentStatus == PaymentStatus.pending) {
-            subtitle = isPast ? 'Not Paid in Time' : 'Payment Pending';
-          }
+
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 15),
             child: Column(
@@ -108,6 +135,88 @@ class _BookingDetailsState extends ConsumerState<BookingDetails> {
                             ],
                           ),
                         ],
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 20),
+                containerWidget(
+                  Row(
+                    spacing: 12,
+                    children: [
+                      CircleAvatar(
+                        backgroundColor: AppColors.primary,
+                        child: Text(
+                          initalName(booking.providerName),
+                          style: AppText.titleLg.copyWith(
+                            color: AppColors.onPrimary,
+                          ),
+                        ),
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(booking.providerName, style: AppText.titleLg),
+                          Text(
+                            'Logistic Provider +9190233902',
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 2,
+                            style: AppText.bodyMd.copyWith(fontSize: 13),
+                          ),
+                        ],
+                      ),
+                      Spacer(),
+                      Row(
+                        spacing: 8,
+                        children: [
+                          Icon(Icons.star, color: Colors.amber.shade600),
+                          Text(
+                            '4.9',
+                            style: AppText.titleMd.copyWith(
+                              color: Colors.amber.shade800,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                Spacer(),
+                ElevatedButton(
+                  onPressed: () {},
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.chat, color: AppColors.onPrimary),
+                      SizedBox(width: 10),
+                      Text(
+                        'Chat with Provider',
+                        style: AppText.bodyMd.copyWith(
+                          color: AppColors.onPrimary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 10),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    side: BorderSide(color: AppColors.primary, width: 1),
+                  ),
+                  onPressed: () {},
+                  child: Row(
+                    spacing: 10,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.star, color: Colors.amber.shade600),
+                      Text(
+                        'Rate Provider',
+                        style: AppText.bodyMd.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ],
                   ),
