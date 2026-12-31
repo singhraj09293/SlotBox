@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:slot_box/core/theme/app_colors.dart';
 import 'package:slot_box/core/theme/app_textstyle.dart';
 import 'package:slot_box/core/utilities/error_message.dart';
@@ -19,6 +20,42 @@ class BookingDetails extends ConsumerStatefulWidget {
 }
 
 class _BookingDetailsState extends ConsumerState<BookingDetails> {
+  final _razorpay = Razorpay();
+
+  @override
+  initState() {
+    super.initState();
+    _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _onSuccess);
+    _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _onError);
+  }
+
+  void _pay(Booking booking) {
+    _razorpay.open({
+      'key': const String.fromEnvironment('APIKEY'), // apni test Key ID
+      'amount': (booking.amount * 100).round(), // paise
+      'name': 'Slotbox',
+      'description': '${booking.fromCity} to ${booking.toCity}',
+    });
+  }
+
+  Future<void> _onSuccess(PaymentSuccessResponse res) async {
+    try {
+      await ref.read(bookingRepoProvider).markPaid(widget.id);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(firendlyError(e))));
+    }
+  }
+
+  void _onError(PaymentFailureResponse res) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('Failed Payment!')));
+  }
+
   @override
   Widget build(BuildContext context) {
     final detail = ref.watch(watchBookingProvider(widget.id));
@@ -41,7 +78,7 @@ class _BookingDetailsState extends ConsumerState<BookingDetails> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Booking ${bookingCode(detail.value!.id)}',
+          'Booking ${bookingCode(widget.id)}',
           style: AppText.headlineMd.copyWith(fontSize: 20),
         ),
         actions: [
@@ -57,7 +94,9 @@ class _BookingDetailsState extends ConsumerState<BookingDetails> {
           if (booking == null) {
             return Center(child: Text('Booking not found :('));
           }
-
+          final isPaid = booking.paymentStatus == PaymentStatus.paid;
+          final canPay =
+              booking.paymentStatus == PaymentStatus.pending && !isPast;
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 15),
             child: Column(
@@ -171,55 +210,78 @@ class _BookingDetailsState extends ConsumerState<BookingDetails> {
                   ),
                 ),
                 Spacer(),
-                ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => ChatScreen(
-                          id: booking.id,
-                          name: booking.providerName,
-                        ),
+                if (isPaid || canPay)
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        if (isPaid) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => ChatScreen(
+                                id: booking.id,
+                                name: booking.providerName,
+                              ),
+                            ),
+                          );
+                        } else {
+                          _pay(booking);
+                        }
+                      },
+                      icon: Icon(
+                        isPaid ? Icons.chat : Icons.payment_outlined,
+                        color: AppColors.onPrimary,
                       ),
-                    );
-                  },
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.chat, color: AppColors.onPrimary),
-                      SizedBox(width: 10),
-                      Text(
-                        'Chat with Provider',
+                      label: Text(
+                        isPaid ? 'Open Chat' : 'Pay Now',
                         style: AppText.bodyMd.copyWith(
                           color: AppColors.onPrimary,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                    ],
+                    ),
                   ),
-                ),
-                SizedBox(height: 10),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    side: BorderSide(color: AppColors.primary, width: 1),
-                  ),
-                  onPressed: () {},
-                  child: Row(
-                    spacing: 10,
+                if (canPay) ...[
+                  const SizedBox(height: 8),
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: 6,
                     children: [
-                      Icon(Icons.star, color: Colors.amber.shade600),
+                      const Icon(Icons.lock_outline, size: 14),
                       Text(
-                        'Rate Provider',
+                        'Chat unlocks after payment',
                         style: AppText.bodyMd.copyWith(
+                          fontSize: 13,
                           color: AppColors.primary,
-                          fontWeight: FontWeight.bold,
                         ),
                       ),
                     ],
                   ),
-                ),
+                ],
+                const SizedBox(height: 10),
+                if (booking.paymentStatus == PaymentStatus.paid && isPast)
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      side: BorderSide(color: AppColors.primary, width: 1),
+                    ),
+                    onPressed: () {},
+                    child: Row(
+                      spacing: 10,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.star, color: Colors.amber.shade600),
+                        Text(
+                          'Rate Provider',
+                          style: AppText.bodyMd.copyWith(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             ),
           );
@@ -231,7 +293,7 @@ class _BookingDetailsState extends ConsumerState<BookingDetails> {
                 Text(firendlyError(e)),
                 IconButton(
                   onPressed: () {
-                    ref.invalidate(traderBookingProvider);
+                    ref.invalidate(watchBookingProvider(widget.id));
                   },
                   icon: Icon(Icons.refresh, color: AppColors.primary),
                 ),

@@ -333,7 +333,7 @@ class _ContainerBookingState extends ConsumerState<ContainerBooking> {
                   child: isLoading
                       ? CircularProgressIndicator(color: AppColors.onPrimary)
                       : Text(
-                          'Proceed to Pay ${NumberFormat.currency(locale: 'en_IN', symbol: '₹', decimalDigits: 0).format(total)}',
+                          'Reserved Space • ${NumberFormat.currency(locale: 'en_IN', symbol: '₹', decimalDigits: 0).format(total)}',
                         ),
                 ),
               ],

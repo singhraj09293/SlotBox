@@ -5,4 +5,5 @@ abstract class BookingRepository {
   Stream<List<Booking>> watchTraderBooking(String traderId);
   Stream<List<Booking>> watchProviderBooking(String providerId);
   Stream<Booking?> watchBooking(String id);
+  Future<void> markPaid(String bookingId);
 }

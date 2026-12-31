@@ -13,13 +13,9 @@ class BookingImplRepository extends BookingRepository {
   Future<Booking> createBooking(Booking booking) async {
     final listingRef = _firestore.collection('listing').doc(booking.listingId);
     final bookingRef = _firestore.collection(_collection).doc();
-
-    // 1. Read the listing from the server
     final snapshot = await listingRef.get(
       const GetOptions(source: Source.server),
     );
-
-    // 2. Checks
     if (!snapshot.exists) {
       throw Exception('Listing not found');
     }
@@ -31,8 +27,6 @@ class BookingImplRepository extends BookingRepository {
     if (remaining < booking.spaceBooked) {
       throw Exception('Only $remaining m³ left');
     }
-
-    // 3. Build the booking from the listing
     final price = (data['pricePerM3'] as num).toDouble();
     final newBooking = booking.copyWith(
       id: bookingRef.id,
@@ -47,7 +41,6 @@ class BookingImplRepository extends BookingRepository {
       size: ContainerSize.values.byName(data['size'] as String),
     );
 
-    // 4. Save both together
     final batch = _firestore.batch();
     batch.set(bookingRef, newBooking.toMap());
     batch.update(listingRef, {
@@ -91,5 +84,12 @@ class BookingImplRepository extends BookingRepository {
             return Booking.fromMap(doc.data(), doc.id);
           }).toList();
         });
+  }
+
+  @override
+  Future<void> markPaid(String bookingId) async {
+    await _firestore.collection(_collection).doc(bookingId).update({
+      'paymentStatus': PaymentStatus.paid.name,
+    });
   }
 }
