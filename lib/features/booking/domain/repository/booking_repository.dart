@@ -6,4 +6,5 @@ abstract class BookingRepository {
   Stream<List<Booking>> watchProviderBooking(String providerId);
   Stream<Booking?> watchBooking(String id);
   Future<void> markPaid(String bookingId);
+  Future<void> cancelBooking(Booking booking);
 }

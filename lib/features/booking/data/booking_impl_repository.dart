@@ -92,4 +92,16 @@ class BookingImplRepository extends BookingRepository {
       'paymentStatus': PaymentStatus.paid.name,
     });
   }
+
+  @override
+  Future<void> cancelBooking(Booking booking) async {
+    final batch = _firestore.batch();
+    batch.update(_firestore.collection(_collection).doc(booking.id), {
+      'paymentStatus': PaymentStatus.cancelled,
+    });
+    batch.update(_firestore.collection('listing').doc(booking.listingId), {
+      'remainingSpace': FieldValue.increment(booking.spaceBooked),
+    });
+    batch.commit();
+  }
 }
