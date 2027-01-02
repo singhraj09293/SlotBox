@@ -22,6 +22,34 @@ class BookingDetails extends ConsumerStatefulWidget {
 class _BookingDetailsState extends ConsumerState<BookingDetails> {
   final _razorpay = Razorpay();
 
+  Future<void> _cancelBooking(Booking booking) async {
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text('Cancel Booking'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text('No'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text('Yes, cancel'),
+          ),
+        ],
+      ),
+    );
+    if (yes != null || !mounted) return;
+    try {
+      await ref.read(bookingRepoProvider).cancelBooking(booking);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(firendlyError(e))));
+    }
+  }
+
   @override
   initState() {
     super.initState();
@@ -259,6 +287,14 @@ class _BookingDetailsState extends ConsumerState<BookingDetails> {
                     ],
                   ),
                 ],
+                if (canPay)
+                  TextButton(
+                    onPressed: () => _cancelBooking(booking),
+                    child: Text(
+                      'Cancel Booking',
+                      style: TextStyle(color: Colors.red),
+                    ),
+                  ),
                 const SizedBox(height: 10),
                 if (booking.paymentStatus == PaymentStatus.paid && isPast)
                   ElevatedButton(
